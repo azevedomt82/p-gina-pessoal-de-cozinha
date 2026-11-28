@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caderno de Receitas</title>
 <meta name="theme-color" content="#1e3557">
+<meta name="description" content="O caderno de receitas do João: receitas portuguesas, italianas, gregas e mais, com porções ajustáveis e temporizadores.">
+<meta property="og:title" content="Caderno de Receitas do João">
+<meta property="og:description" content="Receitas com porções ajustáveis, temporizadores e modo cozinha.">
+<meta property="og:image" content="https://azevedomt82.github.io/p-gina-pessoal-de-cozinha/icon-512.png">
+<meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -135,6 +140,16 @@ dialog input{width:100%;font-size:16px;padding:12px;border-radius:10px;border:2p
 <main id="app"></main>
 <div class="dock" id="dock" aria-live="polite"></div>
 <div class="toast" id="toast" role="status" hidden></div>
+<dialog id="partilha">
+  <h2>Partilhar</h2>
+  <p id="partilhaQual"></p>
+  <div class="row">
+    <button class="btn" id="shLink">Enviar link</button>
+    <button class="btn" id="shTexto">Enviar receita em texto</button>
+    <button class="btn" id="shFechar">Fechar</button>
+  </div>
+  <p class="msg" id="shMsg"></p>
+</dialog>
 <dialog id="dono">
   <h2>Modo dono</h2>
   <p id="donoEstado">Com o modo dono ligado, cada receita ganha os botões «Já fiz» e «Favorita», e as alterações ficam gravadas no GitHub para toda a gente ver.</p>
@@ -245,7 +260,7 @@ function lista(){
         <p>${esc(r.resumo)}</p>
         <span class="meta">${r.doses} ${r.doses===1?"pessoa":"pessoas"} · ${esc(r.tempo||"")}</span>
       </button>`).join("")}</div>` : `<p class="empty">Nada encontrado. Experimenta outra palavra ou o separador Todas.</p>`) +
-    `<p class="foot">${token?"Modo dono ligado.":""}<button class="link" id="donoBtn">${token?"Gerir modo dono":"Modo dono"}</button></p>`;
+    `<p class="foot"><button class="link" id="partilharCaderno">Partilhar o caderno</button>${token?"Modo dono ligado.":""}<button class="link" id="donoBtn">${token?"Gerir modo dono":"Modo dono"}</button></p>`;
 }
 
 const relogio = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>';
@@ -273,7 +288,7 @@ function desenhaReceita(){
     <button class="back" data-back>← Voltar ao caderno</button>
     <div class="head"><div><span class="k">${esc(r.cozinha)} · ${esc(r.tipo)}</span>
       <h1>${favs.has(r.id)?'<span class="fav" aria-label="Favorita">★</span>':""}${esc(r.titulo)}${jaFiz.has(r.id)?'<span class="stamp">Já fiz</span>':""}</h1></div>
-      <div class="tools">${token?`<button class="btn own" data-feita aria-pressed="${jaFiz.has(r.id)}">✓ Já fiz</button><button class="btn own" data-fav aria-pressed="${favs.has(r.id)}">★ Favorita</button>`:""}<button class="btn" id="cook" aria-pressed="${document.body.classList.contains("cook")}">Modo cozinha</button></div></div>
+      <div class="tools">${token?`<button class="btn own" data-feita aria-pressed="${jaFiz.has(r.id)}">✓ Já fiz</button><button class="btn own" data-fav aria-pressed="${favs.has(r.id)}">★ Favorita</button>`:""}<button class="btn" id="partilhar">Partilhar</button><button class="btn" id="cook" aria-pressed="${document.body.classList.contains("cook")}">Modo cozinha</button></div></div>
     <p class="lead">${esc(r.resumo)}</p>
     <div class="facts"><span>Tempo <b>${esc(r.tempo||"")}</b></span><span>Receita base <b>${r.doses} ${r.doses===1?"pessoa":"pessoas"}</b></span></div>
     <div class="cols">
@@ -351,6 +366,11 @@ document.addEventListener("click", e => {
   else if ("feita" in el.dataset && token){ const on=!jaFiz.has(atual.id); on?jaFiz.add(atual.id):jaFiz.delete(atual.id); desenhaReceita(); grava((on?"Já fiz: ":"Ainda não fiz: ")+atual.titulo); }
   else if ("fav" in el.dataset && token){ const on=!favs.has(atual.id); on?favs.add(atual.id):favs.delete(atual.id); desenhaReceita(); grava((on?"Favorita: ":"Já não é favorita: ")+atual.titulo); }
   else if (el.id==="donoBtn"){ abreDono(); }
+  else if (el.id==="partilhar"){ $("#partilhaQual").textContent = atual.titulo+" para "+doses+" "+(doses===1?"pessoa":"pessoas")+"."; $("#shMsg").textContent=""; $("#shTexto").hidden=false; try{ $("#partilha").showModal(); }catch(e){ $("#partilha").setAttribute("open",""); } }
+  else if (el.id==="partilharCaderno"){ partilha({title:"Caderno de Receitas do João", url:urlBase()}, "Link do caderno copiado."); }
+  else if (el.id==="shLink"){ partilha({title:atual.titulo, text:atual.titulo+": "+atual.resumo, url:urlBase()+"#"+atual.id}, "Link copiado. Cola-o onde quiseres."); }
+  else if (el.id==="shTexto"){ partilha({title:atual.titulo, text:textoReceita()}, "Receita copiada. Cola-a no WhatsApp ou onde quiseres."); }
+  else if (el.id==="shFechar"){ $("#partilha").close(); }
   else if (el.id==="donoFechar"){ $("#dono").close(); }
   else if (el.id==="donoSair"){ token=null; store.set("token",null); $("#dono").close(); rota(); aviso("Modo dono desligado."); }
   else if (el.id==="donoOk"){ ligaDono(); }
@@ -358,6 +378,28 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.ing; if(k!=null){ e.target.checked?riscados.add(+k):riscados.delete(+k); } });
 $("#q").addEventListener("input", e => { pesquisa = e.target.value.trim(); if(atual){ location.hash=""; } else lista(); });
 
+const urlBase = () => location.href.split("#")[0].replace(/index\.html$/,"");
+function textoReceita(){
+  const r = atual, f = doses / r.doses, L = [];
+  const plano = s => s.replace(/\{(\d+)\}/g, (m,n) => { const i=r.ingredientes[+n]; if(!i) return m; const x=qtd(i,f); return (x.t?x.t+" ":"")+curto(x.n); });
+  L.push("*"+r.titulo+"*", r.resumo, "", "Para "+doses+" "+(doses===1?"pessoa":"pessoas")+(r.tempo?" · "+r.tempo:""), "", "*Ingredientes*");
+  let g = null;
+  r.ingredientes.forEach(i => { if (i.grupo && i.grupo!==g){ g=i.grupo; L.push("_"+g+"_"); } const x=qtd(i,f); L.push("- "+(x.t?x.t+" ":"")+x.n); });
+  L.push("", "*Preparação*");
+  r.passos.forEach((p,k) => L.push((k+1)+". "+p.t+": "+plano(p.x)));
+  if (r.notas && r.notas.length){ L.push("", "*Notas*"); r.notas.forEach(n => L.push("- "+n)); }
+  L.push("", "Do Caderno de Receitas do João: "+urlBase()+"#"+r.id);
+  return L.join("\n");
+}
+async function partilha(dados, copiado){
+  if (navigator.share){
+    try{ await navigator.share(dados); if ($("#partilha").open) $("#partilha").close(); return; }
+    catch(e){ if (e && e.name==="AbortError") return; }
+  }
+  const txt = dados.text && !dados.url ? dados.text : (dados.text ? dados.text+"\n" : "")+dados.url;
+  try{ await navigator.clipboard.writeText(txt); if ($("#partilha").open) $("#partilha").close(); aviso(copiado); }
+  catch(e){ $("#shMsg").textContent = "Não consegui copiar automaticamente. Copia o endereço da barra do browser."; }
+}
 function abreDono(){
   $("#donoMsg").textContent = ""; $("#chave").value = "";
   $("#donoForm").hidden = !!token; $("#donoOk").hidden = !!token; $("#donoSair").hidden = !token;
