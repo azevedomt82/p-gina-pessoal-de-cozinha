@@ -1813,5 +1813,51 @@ window.RECEITAS = [
     "Não diz se o creme de chocolate leva manteiga: 60 g batida torna-o mais rico.",
     "O açúcar dos cremes é aproximado: o original diz só «açúcar» e «algum açúcar»."
   ]
+},
+{
+  id: "robalo-escalado-no-forno",
+  titulo: "Robalo Escalado no Forno com Batatas a Murro",
+  cozinha: "Portuguesa",
+  tipo: "Prato principal",
+  resumo: "À moda dos restaurantes de peixe de Matosinhos: robalo aberto, pele tostada, molho de azeite e alho, e batatas a murro estaladiças.",
+  doses: 2,
+  tempo: "1 h",
+  origem: "Criada aqui no caderno, dezembro de 2026",
+  vinho: "Um Alvarinho bem fresco.",
+  ingredientes: [
+    {q:1,u:"un",n:"robalo escalado pelas costas, sem espinha (800 g a 1 kg)",np:"robalos escalados pelas costas, sem espinha (800 g a 1 kg cada)",grupo:"Robalo"},
+    {q:2,u:"cc",n:"sal grosso",grupo:"Robalo"},
+    {q:3,u:"cs",n:"azeite",grupo:"Robalo"},
+    {q:600,u:"g",n:"batatas pequenas, com casca",grupo:"Batatas a murro"},
+    {q:1,u:"cs",n:"sal (para a água)",grupo:"Batatas a murro"},
+    {q:1,u:"cs",n:"sal grosso",grupo:"Batatas a murro"},
+    {q:5,u:"cs",n:"azeite",grupo:"Batatas a murro"},
+    {q:4,u:"dente",n:"alho, esmagados com casca",grupo:"Batatas a murro"},
+    {q:1,u:"raminho",n:"alecrim (ou 1 folha de louro)",grupo:"Batatas a murro"},
+    {q:6,u:"cs",n:"azeite",grupo:"Molho"},
+    {q:4,u:"dente",n:"alho, laminados",grupo:"Molho"},
+    {q:2,u:"cs",n:"salsa picada",grupo:"Molho"},
+    {q:1,u:"cs",n:"sumo de limão",grupo:"Molho"}
+  ],
+  passos: [
+    {t:"Cozer as batatas", x:"Coze {3} em água com {4} até o garfo entrar sem a batata se desfazer.", s:1080},
+    {t:"Salgar o robalo", x:"Enquanto as batatas cozem, seca bem {0} com papel de cozinha e polvilha a carne com {1}. Deixa repousar 15 a 20 minutos.", s:1200},
+    {t:"Secar e esmagar", x:"Escorre as batatas para um tabuleiro e deixa-as secar. Esmaga cada uma com a palma da mão ou o fundo de um copo, sem as desfazer. Tempera com {5}, {6}, {7} e {8}.", s:300},
+    {t:"Assar as batatas", x:"Forno a 220 °C. Nos últimos 5 minutos, mete também o tabuleiro do peixe com 2 colheres de sopa do azeite do robalo, para aquecer.", s:600},
+    {t:"Assar o robalo", x:"Sobe o forno para 230 °C. Sacode o excesso de sal e pousa o peixe aberto, com a pele para baixo, no tabuleiro quente. Pincela a carne com o resto do azeite. Não o vires. Nos últimos 2 a 3 minutos liga o grelhador. Está pronto quando a carne fica branca e se separa em lascas.", s:720},
+    {t:"Molho", x:"Enquanto o peixe assa, aquece {9} com {10} em lume brando até o alho ficar dourado claro. Fora do lume, junta {11} e {12}.", s:300},
+    {t:"Servir", x:"Rega o robalo e as batatas com o molho de azeite e alho e serve logo."}
+  ],
+  porque: [
+    "O sal grosso antes do forno entra na carne e firma o peixe, como nas casas de Matosinhos.",
+    "Pele para baixo num tabuleiro já quente: tosta como numa frigideira e a carne fica protegida. Escalado é fino e parte-se se o virares.",
+    "Batatas bem secas antes do forno ficam estaladiças; húmidas cozem a vapor."
+  ],
+  notas: [
+    "Pede na peixaria para escalar pelas costas e tirar a espinha central, com a pele.",
+    "Pele estaladiça à vista: pele para cima sobre uma grelha por cima do tabuleiro, com o grelhador ligado e sem virar.",
+    "Batatas mais tradicionais: assadas inteiras sobre sal grosso a 200 °C uns 40 minutos, e só depois o murro.",
+    "Acompanha com feijão verde, cenoura ou grelos cozidos, ou salada mista."
+  ]
 }
 ];
