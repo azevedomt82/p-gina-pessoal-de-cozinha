@@ -1933,5 +1933,58 @@ window.RECEITAS = [
     "Gordura de vaca maturada: pede aparas no talho, derrete em lume brando e coa. Manteiga clarificada é alternativa.",
     "O forno do lavagante não tem temperatura no original: forno bem quente, 1 a 2 minutos, é um bom ponto de partida."
   ]
+},
+{
+  id: "lasanha-a-bolonhesa",
+  titulo: "Lasanha à Bolonhesa",
+  cozinha: "Italiana",
+  tipo: "Massa",
+  resumo: "A lasanha clássica da Emília-Romanha: ragù cozinhado devagar, bechamel, Parmigiano e manteiga. Sem mozzarella nem ricota.",
+  doses: 6,
+  tempo: "4 h (quase tudo em lume brando) + 15 min de descanso",
+  origem: "Criada aqui no caderno, dezembro de 2026",
+  vinho: "Um Sangiovese ou um tinto do Douro jovem.",
+  ingredientes: [
+    {q:500,u:"g",n:"carne de vaca picada (acém ou peito)",grupo:"Ragù"},
+    {q:150,u:"g",n:"pancetta ou toucinho fumado, em cubinhos",grupo:"Ragù"},
+    {q:1,u:"un",n:"cenoura média, picada fina",np:"cenouras médias, picadas finas",grupo:"Ragù"},
+    {q:1,u:"un",n:"talo de aipo, picado fino",np:"talos de aipo, picados finos",grupo:"Ragù"},
+    {q:1,u:"un",n:"cebola média, picada fina",np:"cebolas médias, picadas finas",grupo:"Ragù"},
+    {q:3,u:"cs",n:"azeite",grupo:"Ragù"},
+    {q:150,u:"ml",n:"vinho branco seco",grupo:"Ragù"},
+    {q:300,u:"g",n:"polpa de tomate (passata)",grupo:"Ragù"},
+    {q:200,u:"ml",n:"leite gordo",grupo:"Ragù"},
+    {q:250,u:"ml",n:"caldo de carne quente",grupo:"Ragù"},
+    {q:1,u:"cc",n:"sal",grupo:"Ragù"},
+    {q:1,u:"pitada",n:"pimenta preta moída",grupo:"Ragù"},
+    {q:80,u:"g",n:"manteiga",grupo:"Bechamel"},
+    {q:80,u:"g",n:"farinha de trigo",grupo:"Bechamel"},
+    {q:1,u:"l",n:"leite gordo, quente",grupo:"Bechamel"},
+    {q:1,u:"pitada",n:"noz-moscada ralada",grupo:"Bechamel"},
+    {q:1,u:"cc",n:"sal",grupo:"Bechamel"},
+    {q:500,u:"g",n:"folhas de lasanha (frescas de ovo, idealmente verdes de espinafres)",grupo:"Montagem"},
+    {q:150,u:"g",n:"Parmigiano Reggiano ralado",grupo:"Montagem"},
+    {q:30,u:"g",n:"manteiga em pedacinhos",grupo:"Montagem"}
+  ],
+  passos: [
+    {t:"Soffritto", x:"Num tacho de fundo grosso, aquece {5} e aloura {1} em lume médio até largar a gordura. Junta {4}, {2} e {3} e deixa amolecer sem queimar.", s:600},
+    {t:"Alourar a carne", x:"Sobe o lume, junta {0} e desfaz bem com uma colher de pau, até perder o vermelho e começar a pegar ligeiramente ao fundo.", s:600},
+    {t:"Vinho", x:"Junta {6} e deixa evaporar por completo, a raspar o fundo.", s:180},
+    {t:"Tomate e lume brando", x:"Junta {7}, {10} e {11}. Tapa parcialmente e deixa em lume mínimo, quase sem borbulhar. Vai juntando {9} aos poucos quando secar.", s:7200},
+    {t:"Leite no ragù", x:"Junta {8}, mexe e deixa mais meia hora. Deve ficar espesso e brilhante, não aguado. Acerta o sal.", s:1800},
+    {t:"Bechamel", x:"Derrete {12}, junta {13} e mexe 2 minutos sem ganhar cor. Junta {14} aos poucos, sempre a bater com a vara. Deixa engrossar em lume brando e tempera com {15} e {16}. Cremoso, não grosso como papa.", s:600},
+    {t:"Montar", x:"Forno a 200 °C. Travessa de uns 30 x 20 cm, uma colher de bechamel no fundo. Camadas de {17}, ragù, bechamel e uma mão-cheia de {18}. Repete 5 a 6 vezes, com camadas finas. Acaba com bechamel, Parmigiano e {19}."},
+    {t:"Forno", x:"Até borbulhar nas bordas e ficar dourada por cima.", s:1800},
+    {t:"Descansar", x:"Deixa descansar antes de cortar, para as camadas assentarem.", s:900}
+  ],
+  porque: [
+    "Não leva mozzarella nem ricota: essas são da lasanha napolitana. Em Bolonha, o gratinado vem do Parmigiano e da manteiga.",
+    "O ragù é sobretudo carne, com pouco tomate. O leite no fim amacia a carne e equilibra a acidez.",
+    "Camadas finas e muitas: molho q.b. em cada uma, sem afogar a massa."
+  ],
+  notas: [
+    "Folhas secas também funcionam: escolhe as que não precisam de pré-cozer e deixa o ragù e o bechamel um pouco mais húmidos.",
+    "O ragù pode ficar feito de véspera. A lasanha fica ainda melhor no dia seguinte."
+  ]
 }
 ];
