@@ -1986,5 +1986,57 @@ window.RECEITAS = [
     "Folhas secas também funcionam: escolhe as que não precisam de pré-cozer e deixa o ragù e o bechamel um pouco mais húmidos.",
     "O ragù pode ficar feito de véspera. A lasanha fica ainda melhor no dia seguinte."
   ]
+},
+{
+  id: "lasanha-a-americana",
+  titulo: "Lasanha à Americana",
+  cozinha: "Americana",
+  tipo: "Massa",
+  resumo: "Generosa e cheia de queijo: molho de carne com salsicha, recheio de ricota e muita mozzarella gratinada.",
+  doses: 8,
+  tempo: "2 h + 15 min de descanso",
+  origem: "Criada aqui no caderno, dezembro de 2026",
+  ingredientes: [
+    {q:500,u:"g",n:"carne de vaca picada",grupo:"Molho de carne"},
+    {q:450,u:"g",n:"salsicha fresca italiana, sem pele (ou carne de porco picada)",grupo:"Molho de carne"},
+    {q:1,u:"un",n:"cebola média, picada",np:"cebolas médias, picadas",grupo:"Molho de carne"},
+    {q:3,u:"dente",n:"alho, picados",grupo:"Molho de carne"},
+    {q:1,u:"cs",n:"azeite",grupo:"Molho de carne"},
+    {q:800,u:"g",n:"tomate triturado em lata",grupo:"Molho de carne"},
+    {q:400,u:"g",n:"polpa de tomate",grupo:"Molho de carne"},
+    {q:2,u:"cs",n:"concentrado de tomate",grupo:"Molho de carne"},
+    {q:1,u:"cs",n:"açúcar",grupo:"Molho de carne"},
+    {q:1,u:"cc",n:"sementes de funcho (erva-doce)",grupo:"Molho de carne"},
+    {q:1,u:"cc",n:"orégãos secos",grupo:"Molho de carne"},
+    {q:1,u:"cc",n:"manjericão seco",grupo:"Molho de carne"},
+    {q:1,u:"cc",n:"sal",grupo:"Molho de carne"},
+    {q:1,u:"pitada",n:"pimenta preta moída",grupo:"Molho de carne"},
+    {q:450,u:"g",n:"ricota",grupo:"Recheio de ricota"},
+    {q:1,u:"un",n:"ovo",np:"ovos",grupo:"Recheio de ricota"},
+    {q:50,u:"g",n:"parmesão ralado",grupo:"Recheio de ricota"},
+    {q:3,u:"cs",n:"salsa picada",grupo:"Recheio de ricota"},
+    {q:1,u:"pitada",n:"sal",grupo:"Recheio de ricota"},
+    {q:350,u:"g",n:"folhas de lasanha secas (cerca de 12)",grupo:"Montagem"},
+    {q:500,u:"g",n:"mozzarella para gratinar, ralada",grupo:"Montagem"},
+    {q:50,u:"g",n:"parmesão ralado",grupo:"Montagem"}
+  ],
+  passos: [
+    {t:"Carne", x:"Num tacho largo, aquece {4} e aloura {0} e {1} em lume médio-alto, a desfazer bem. Junta {2} e deixa amolecer, depois {3} mais 1 minuto. Se houver muita gordura, tira um pouco.", s:600},
+    {t:"Molho", x:"Junta {5}, {6}, {7}, {8}, {9}, {10}, {11}, {12} e {13}. Deixa apurar em lume brando, meio tapado, a mexer de vez em quando, até engrossar.", s:2700},
+    {t:"Recheio de ricota", x:"Mistura {14} com {15}, {16}, {17} e {18}."},
+    {t:"Massa", x:"Coze {19} em água abundante com sal 2 minutos menos do que diz a embalagem. Escorre e espalha num pano para não colarem.", s:480},
+    {t:"Montar", x:"Forno a 190 °C. Travessa de uns 33 x 23 cm. Divide {20} e o molho em 3 partes. Uma concha de molho no fundo, depois 3 a 4 folhas, metade da ricota, uma parte da mozzarella e uma parte do molho. Repete. Acaba com folhas, o resto do molho, o resto da mozzarella e {21}."},
+    {t:"Forno tapado", x:"Tapa com papel de alumínio, sem tocar no queijo.", s:1500},
+    {t:"Forno destapado", x:"Tira o alumínio e deixa até o queijo borbulhar e alourar.", s:1500},
+    {t:"Descansar", x:"Deixa repousar antes de cortar, senão desfaz-se no prato.", s:900}
+  ],
+  porque: [
+    "A mozzarella para gratinar (de bloco ou já ralada) derrete sem largar água; a fresca, em bola, deixa a lasanha aguada.",
+    "O ovo dá presa à ricota, para as camadas não escorregarem ao cortar."
+  ],
+  notas: [
+    "As sementes de funcho dão o sabor de salsicha italiana se usares carne de porco simples.",
+    "Fica ótima no dia seguinte e congela bem."
+  ]
 }
 ];
