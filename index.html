@@ -158,6 +158,14 @@ textarea{min-height:110px;resize:vertical;line-height:1.5}
 a.btn,a.link{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 a.link{text-decoration:underline;color:var(--soft)}
 .btn:disabled{opacity:.45;cursor:default}
+.inst{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--cover);color:#fff;border-radius:12px;padding:12px 14px;margin:0 0 16px;box-shadow:0 6px 18px -12px rgba(0,0,0,.5)}
+.inst img{width:44px;height:44px;border-radius:10px;flex:none}
+.inst p{margin:0;flex:1 1 180px;font-weight:700;line-height:1.35}
+.inst p small{display:block;font-weight:400;opacity:.85}
+.inst .btn{border-color:#fff;color:#fff}
+.inst .btn.cheio{background:var(--band);border-color:var(--band)}
+.inst .x{border:0;background:none;color:#fff;opacity:.8;min-width:40px;min-height:40px;font-size:18px}
+#instalar ol{line-height:1.6}
 .btn.apaga{border-color:#c3302b;color:#c3302b}.btn.apaga.certo{background:#c3302b;color:#fff}
 </style>
 </head>
@@ -220,6 +228,11 @@ a.link{text-decoration:underline;color:var(--soft)}
     <div class="row"><button class="btn" id="enConfirmar">Entrar</button><button class="btn" id="enOutro">Usar outro email</button></div>
   </div>
   <p class="msg" id="enMsg"></p>
+</dialog>
+<dialog id="instalar">
+  <h2>Pôr no ecrã inicial</h2>
+  <div id="instTexto"></div>
+  <div class="row"><button class="btn" data-fecha>Percebi</button></div>
 </dialog>
 <script src="receitas.js"></script>
 <script>
@@ -304,7 +317,7 @@ function lista(){
   const rs = R.slice().sort((a,b) => (jaFiz.has(b.id)-jaFiz.has(a.id)) || a.titulo.localeCompare(b.titulo,'pt')).filter(r =>
     (filtro==="Todas" || (filtro==="Já fiz" ? jaFiz.has(r.id) : filtro==="Favoritas do João" ? favs.has(r.id) : filtro==="As minhas" ? meusFavs.has(r.id) : r.cozinha===filtro)) &&
     (!t || (r.titulo+" "+r.resumo+" "+r.tipo+" "+r.cozinha+" "+r.ingredientes.map(i=>i.n).join(" ")).toLowerCase().includes(t)));
-  $("#app").innerHTML = `<p class="count">${rs.length} ${rs.length===1?"receita":"receitas"}${filtro!=="Todas"?" em "+esc(filtro):""}</p>` +
+  $("#app").innerHTML = bannerInstalar() + `<p class="count">${rs.length} ${rs.length===1?"receita":"receitas"}${filtro!=="Todas"?" em "+esc(filtro):""}</p>` +
     (rs.length ? `<div class="grid">${rs.map(r => `
       <button class="card" style="--c:${corDe(r.cozinha)}" data-id="${esc(r.id)}">
         ${jaFiz.has(r.id)?'<span class="stamp">Já fiz</span>':""}
@@ -313,7 +326,7 @@ function lista(){
         <p>${esc(r.resumo)}</p>
         <span class="meta">${r.doses} ${r.doses===1?"pessoa":"pessoas"} · ${esc(r.tempo||"")}</span>
       </button>`).join("")}</div>` : `<p class="empty">Nada encontrado. Experimenta outra palavra ou o separador Todas.</p>`) +
-    `<p class="foot"><button class="link" id="partilharCaderno">Partilhar o caderno</button><a class="link" href="#enviar">Enviar uma receita</a>${admin?'<a class="link" href="#admin">Receitas recebidas</a>':""}${token?"Modo dono ligado.":""}<button class="link" id="donoBtn">${token?"Gerir modo dono":"Modo dono"}</button></p>`;
+    `<p class="foot"><button class="link" id="partilharCaderno">Partilhar o caderno</button><a class="link" href="#enviar">Enviar uma receita</a>${instalada()?"":'<button class="link" data-instalar>Pôr no ecrã inicial</button>'}${admin?'<a class="link" href="#admin">Receitas recebidas</a>':""}${token?"Modo dono ligado.":""}<button class="link" id="donoBtn">${token?"Gerir modo dono":"Modo dono"}</button></p>`;
 }
 
 const relogio = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>';
@@ -477,6 +490,39 @@ async function ligaDono(){
     store.set("token", k); $("#dono").close(); await carregaEstado(); rota(); aviso("Modo dono ligado.");
   }catch(e){ token = null; $("#donoMsg").textContent = e.message.startsWith("A chave")||e.message.startsWith("Chave") ? e.message : "Não consegui falar com o GitHub. Tens internet?"; }
 }
+
+/* ---------- instalar no ecrã inicial ---------- */
+let pedidoInstalar = null;
+const instalada = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const telemovel = matchMedia("(pointer:coarse)").matches;
+function bannerInstalar(){
+  if (instalada() || store.get("semBannerInstalar", false) || !(pedidoInstalar || (telemovel && ios) || telemovel)) return "";
+  return `<div class="inst"><img src="icon-192.png" alt=""><p>Põe o caderno no ecrã inicial<small>Abre como uma app e funciona sem internet.</small></p><button class="btn cheio" data-instalar>Instalar</button><button class="x" data-semInstalar aria-label="Não mostrar mais">✕</button></div>`;
+}
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedidoInstalar = e; if (!atual && !pagAtual) lista(); });
+window.addEventListener("appinstalled", () => { pedidoInstalar = null; aviso("Pronto! O caderno já está no ecrã inicial."); redesenha(); });
+async function instalar(){
+  if (pedidoInstalar){
+    const p = pedidoInstalar; pedidoInstalar = null;
+    try{ p.prompt(); await p.userChoice; }catch(e){}
+    redesenha(); return;
+  }
+  const ua = navigator.userAgent;
+  const html = ios ? (/CriOS|FxiOS|EdgiOS/.test(ua)
+      ? `<ol><li>Carrega no botão <b>Partilhar</b> (o quadrado com a seta para cima), na barra de endereço.</li><li>Escolhe <b>Adicionar ao ecrã principal</b>.</li><li>Carrega em <b>Adicionar</b>.</li></ol><p class="estado">Se não aparecer a opção, abre o caderno no Safari e faz o mesmo.</p>`
+      : `<ol><li>No Safari, carrega no botão <b>Partilhar</b> (o quadrado com a seta para cima), em baixo ou ao lado do endereço.</li><li>Desce na lista e escolhe <b>Adicionar ao ecrã principal</b>.</li><li>Carrega em <b>Adicionar</b>.</li></ol>`)
+    : /FBAN|FBAV|Instagram|WhatsApp|; wv\)/.test(ua)
+      ? `<p>Estás a ver o caderno dentro de outra app. Abre-o primeiro no browser: menu <b>⋮</b> → <b>Abrir no Chrome</b> (ou no browser que usas). Depois carrega outra vez em <b>Pôr no ecrã inicial</b>.</p>`
+      : `<ol><li>Abre o menu do browser (<b>⋮</b>, normalmente em cima à direita; no Samsung Internet e no Vivaldi pode estar em baixo).</li><li>Escolhe <b>Instalar app</b> ou <b>Adicionar ao ecrã principal</b>.</li><li>Confirma em <b>Instalar</b> ou <b>Adicionar</b>.</li></ol>`;
+  $("#instTexto").innerHTML = html; abre($("#instalar"));
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("button"); if (!el) return;
+  if ("instalar" in el.dataset) instalar();
+  else if ("seminstalar" in el.dataset){ store.set("semBannerInstalar", true); lista(); }
+  else if ("fecha" in el.dataset && el.closest("#instalar")) $("#instalar").close();
+});
 
 /* ---------- contas: login, favoritos, notas, receitas enviadas ---------- */
 const SB_URL = "https://akyosnbxtmfmknaidaxs.supabase.co";
