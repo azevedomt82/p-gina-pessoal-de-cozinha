@@ -209,12 +209,12 @@ a.link{text-decoration:underline;color:var(--soft)}
   <div id="enPasso1">
     <label for="enEmail">O teu email</label>
     <input id="enEmail" type="email" autocomplete="email" inputmode="email" placeholder="nome@exemplo.com">
-    <p class="estado">Não há password: mandamos-te um código para o email.</p>
-    <div class="row"><button class="btn" id="enEnviar">Enviar código</button><button class="btn" data-fecha>Fechar</button></div>
+    <p class="estado">Não há password: mandamos-te um link para o email.</p>
+    <div class="row"><button class="btn" id="enEnviar">Enviar link</button><button class="btn" data-fecha>Fechar</button></div>
   </div>
   <div id="enPasso2" hidden>
-    <p>Vê o teu email (e a pasta de spam). Escreve aqui o código, ou carrega no link do email.</p>
-    <label for="enCodigo">Código</label>
+    <p>Vê o teu email (e a pasta de spam) e carrega em <b>Sign in</b>. Abre-se o caderno já com a tua conta.</p>
+    <label for="enCodigo">Se o email trouxer um código, escreve-o aqui</label>
     <input id="enCodigo" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456">
     <div class="row"><button class="btn" id="enConfirmar">Entrar</button><button class="btn" id="enOutro">Usar outro email</button></div>
   </div>
@@ -402,7 +402,7 @@ document.addEventListener("visibilitychange", () => { if(document.visibilityStat
 const PAGINAS = ["conta","enviar","admin"];
 function rota(){
   const id = location.hash.slice(1);
-  if (/(^|&)error_code=/.test(id)){ history.replaceState(null, "", location.pathname+location.search); aviso(/expired/.test(id) ? "O link de entrada expirou. Pede outro código." : "Não deu para entrar com esse link. Pede outro código.", true); }
+  if (/(^|&)error_code=/.test(id)){ history.replaceState(null, "", location.pathname+location.search); aviso(/expired/.test(id) ? "O link de entrada expirou. Pede outro." : "Não deu para entrar com esse link. Pede outro.", true); }
   if (PAGINAS.includes(id)){ atual=null; pagAtual=id; $("#tabs").style.display="none"; pagina(); window.scrollTo(0,0); return; }
   pagAtual = null;
   const r = R.find(x => x.id === id);
@@ -535,7 +535,7 @@ async function enviarCodigo(){
   $("#enMsg").textContent = "A enviar…"; $("#enEnviar").disabled = true;
   const {error} = await sb.auth.signInWithOtp({email, options:{emailRedirectTo:urlBase(), shouldCreateUser:true}});
   $("#enEnviar").disabled = false;
-  if (error){ $("#enMsg").textContent = error.status === 429 ? "Foram pedidos demasiados códigos. Espera um bocadinho e tenta outra vez." : "Não consegui enviar: " + error.message; return; }
+  if (error){ $("#enMsg").textContent = error.status === 429 ? "Foram pedidos demasiados emails. Espera um bocadinho e tenta outra vez." : "Não consegui enviar: " + error.message; return; }
   enEmail = email; $("#enPasso1").hidden = true; $("#enPasso2").hidden = false; $("#enMsg").textContent = "";
   $("#enCodigo").value = ""; setTimeout(() => $("#enCodigo").focus(), 50);
 }
