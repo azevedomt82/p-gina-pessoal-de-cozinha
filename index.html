@@ -127,13 +127,44 @@ dialog li{margin-bottom:4px}
 dialog input{width:100%;font-size:16px;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .msg{min-height:22px;margin:8px 0 0;font-weight:700}
+/* contas */
+.conta{flex:none;border:2px solid rgba(255,255,255,.85);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:6px 14px;min-height:44px;font-weight:800;max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conta[hidden]{display:none}
+.mine{color:#d6336c;font-size:20px;line-height:1;margin-right:4px;vertical-align:-1px}
+.btn.amo[aria-pressed=true]{background:#d6336c;border-color:#d6336c;color:#fff}
+.notas{margin-top:22px;padding:14px 16px;border-radius:10px;background:color-mix(in srgb,#e8a317 12%,var(--paper));border:2px dashed color-mix(in srgb,#e8a317 55%,transparent)}
+.notas h3{color:#b07a0c;margin-top:0}
+textarea,.campo input,.campo select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+.notas textarea{background:var(--paper)}
+.estado{font-size:13px;color:var(--soft);min-height:20px;margin:4px 0 0}
+.form{display:grid;gap:14px;max-width:720px}
+.campo{display:grid;gap:4px}
+.campo label{font-weight:800}
+.campo small{color:var(--soft)}
+.duplo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
+.subs{display:grid;gap:12px;margin-top:10px}
+.sub{background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:12px 14px}
+.sub h4{margin:0;font-size:18px}
+.sub .quem{color:var(--soft);font-size:14px}
+.sub pre{white-space:pre-wrap;font:inherit;margin:6px 0 0}
+.sub details{margin-top:6px}
+.sub summary{cursor:pointer;font-weight:700;min-height:32px}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;color:#fff;vertical-align:2px;margin-left:6px}
+.pill.pendente{background:#e8a317}.pill.aprovada{background:#2f8f5b}.pill.publicada{background:#2a6fd6}.pill.rejeitada{background:#8a93a3}
+.btn.wa{border-color:#1fa855;color:#1fa855}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+a.btn,a.link{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+a.link{text-decoration:underline;color:var(--soft)}
+.btn:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
 <header class="cover">
   <div class="wrap">
     <div class="label"><h1>Caderno de Receitas</h1><p>do João</p></div>
-    <div class="search"><input id="q" type="search" placeholder="Procurar receita ou ingrediente…" aria-label="Procurar"></div>
+    <div class="search"><input id="q" type="search" placeholder="Procurar receita ou ingrediente…" aria-label="Procurar"><button class="conta" id="contaBtn" hidden>Entrar</button></div>
   </div>
 </header>
 <nav class="tabs" id="tabs" aria-label="Separadores"></nav>
@@ -172,6 +203,23 @@ dialog input{width:100%;font-size:16px;padding:12px;border-radius:10px;border:2p
     <button class="btn" id="donoFechar">Fechar</button>
   </div>
 </dialog>
+<dialog id="entrar">
+  <h2>Entrar</h2>
+  <p id="enPorque">Com conta podes guardar os teus favoritos, escrever notas nas receitas e enviar-me receitas tuas.</p>
+  <div id="enPasso1">
+    <label for="enEmail">O teu email</label>
+    <input id="enEmail" type="email" autocomplete="email" inputmode="email" placeholder="nome@exemplo.com">
+    <p class="estado">Não há password: mandamos-te um código para o email.</p>
+    <div class="row"><button class="btn" id="enEnviar">Enviar código</button><button class="btn" data-fecha>Fechar</button></div>
+  </div>
+  <div id="enPasso2" hidden>
+    <p>Vê o teu email (e a pasta de spam). Escreve aqui o código, ou carrega no link do email.</p>
+    <label for="enCodigo">Código</label>
+    <input id="enCodigo" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456">
+    <div class="row"><button class="btn" id="enConfirmar">Entrar</button><button class="btn" id="enOutro">Usar outro email</button></div>
+  </div>
+  <p class="msg" id="enMsg"></p>
+</dialog>
 <script src="receitas.js"></script>
 <script>
 {
@@ -182,6 +230,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = {get(k,d){try{const v=localStorage.getItem("caderno:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("caderno:"+k,JSON.stringify(v))}catch(e){}}};
 let filtro = store.get("filtro","Todas"), pesquisa = "";
+/* contas (Supabase) */
+let sb = null, user = null, perfil = null, admin = false, meusFavs = new Set(), notas = {}, pagAtual = null;
 
 /* estado (já fiz e favoritas): estado.json no repositório */
 const GH = location.hostname.endsWith(".github.io") ? {o:location.hostname.split(".")[0], r:location.pathname.split("/")[1]} : {o:"azevedomt82", r:"p-gina-pessoal-de-cozinha"};
@@ -240,7 +290,9 @@ const curto = n => n.split(/[,(]/)[0].trim();
 function tabs(){
   const conta = {};
   R.forEach(r => conta[r.cozinha] = (conta[r.cozinha]||0)+1);
-  const lista = [["Todas",R.length,"#1e3557"],["Favoritas",R.filter(r=>favs.has(r.id)).length,"#e8a317"],["Já fiz",R.filter(r=>jaFiz.has(r.id)).length,"#c3302b"]]
+  if (filtro==="Favoritas") filtro = "Favoritas do João";
+  if (filtro==="As minhas" && !user) filtro = "Todas";
+  const lista = [["Todas",R.length,"#1e3557"]].concat(user?[["As minhas",R.filter(r=>meusFavs.has(r.id)).length,"#d6336c"]]:[],[["Favoritas do João",R.filter(r=>favs.has(r.id)).length,"#e8a317"],["Já fiz",R.filter(r=>jaFiz.has(r.id)).length,"#c3302b"]])
     .concat(Object.keys(conta).sort().map(c=>[c,conta[c],corDe(c)]));
   $("#tabs").innerHTML = lista.map(([n,c,cor]) =>
     `<button class="tab" style="--c:${cor}" data-f="${esc(n)}" aria-pressed="${n===filtro}">${esc(n)}<span>${c}</span></button>`).join("");
@@ -249,18 +301,18 @@ function tabs(){
 function lista(){
   const t = pesquisa.toLowerCase();
   const rs = R.slice().sort((a,b) => (jaFiz.has(b.id)-jaFiz.has(a.id)) || a.titulo.localeCompare(b.titulo,'pt')).filter(r =>
-    (filtro==="Todas" || (filtro==="Já fiz" ? jaFiz.has(r.id) : filtro==="Favoritas" ? favs.has(r.id) : r.cozinha===filtro)) &&
+    (filtro==="Todas" || (filtro==="Já fiz" ? jaFiz.has(r.id) : filtro==="Favoritas do João" ? favs.has(r.id) : filtro==="As minhas" ? meusFavs.has(r.id) : r.cozinha===filtro)) &&
     (!t || (r.titulo+" "+r.resumo+" "+r.tipo+" "+r.cozinha+" "+r.ingredientes.map(i=>i.n).join(" ")).toLowerCase().includes(t)));
   $("#app").innerHTML = `<p class="count">${rs.length} ${rs.length===1?"receita":"receitas"}${filtro!=="Todas"?" em "+esc(filtro):""}</p>` +
     (rs.length ? `<div class="grid">${rs.map(r => `
       <button class="card" style="--c:${corDe(r.cozinha)}" data-id="${esc(r.id)}">
         ${jaFiz.has(r.id)?'<span class="stamp">Já fiz</span>':""}
-        <span class="k">${favs.has(r.id)?'<span class="fav" aria-label="Favorita">★</span>':""}${esc(r.cozinha)} · ${esc(r.tipo)}</span>
+        <span class="k">${meusFavs.has(r.id)?'<span class="mine" aria-label="Nos teus favoritos">♥</span>':""}${favs.has(r.id)?'<span class="fav" aria-label="Favorita do João">★</span>':""}${esc(r.cozinha)} · ${esc(r.tipo)}</span>
         <h2>${esc(r.titulo)}</h2>
         <p>${esc(r.resumo)}</p>
         <span class="meta">${r.doses} ${r.doses===1?"pessoa":"pessoas"} · ${esc(r.tempo||"")}</span>
       </button>`).join("")}</div>` : `<p class="empty">Nada encontrado. Experimenta outra palavra ou o separador Todas.</p>`) +
-    `<p class="foot"><button class="link" id="partilharCaderno">Partilhar o caderno</button>${token?"Modo dono ligado.":""}<button class="link" id="donoBtn">${token?"Gerir modo dono":"Modo dono"}</button></p>`;
+    `<p class="foot"><button class="link" id="partilharCaderno">Partilhar o caderno</button><a class="link" href="#enviar">Enviar uma receita</a>${admin?'<a class="link" href="#admin">Receitas recebidas</a>':""}${token?"Modo dono ligado.":""}<button class="link" id="donoBtn">${token?"Gerir modo dono":"Modo dono"}</button></p>`;
 }
 
 const relogio = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>';
@@ -288,7 +340,7 @@ function desenhaReceita(){
     <button class="back" data-back>← Voltar ao caderno</button>
     <div class="head"><div><span class="k">${esc(r.cozinha)} · ${esc(r.tipo)}</span>
       <h1>${favs.has(r.id)?'<span class="fav" aria-label="Favorita">★</span>':""}${esc(r.titulo)}${jaFiz.has(r.id)?'<span class="stamp">Já fiz</span>':""}</h1></div>
-      <div class="tools">${token?`<button class="btn own" data-feita aria-pressed="${jaFiz.has(r.id)}">✓ Já fiz</button><button class="btn own" data-fav aria-pressed="${favs.has(r.id)}">★ Favorita</button>`:""}<button class="btn" id="partilhar">Partilhar</button><button class="btn" id="cook" aria-pressed="${document.body.classList.contains("cook")}">Modo cozinha</button></div></div>
+      <div class="tools">${sb?`<button class="btn amo" data-amo aria-pressed="${meusFavs.has(r.id)}">♥ ${meusFavs.has(r.id)?"Guardada":"Guardar"}</button>`:""}${token?`<button class="btn own" data-feita aria-pressed="${jaFiz.has(r.id)}">✓ Já fiz</button><button class="btn own" data-fav aria-pressed="${favs.has(r.id)}">★ Favorita</button>`:""}<button class="btn" id="partilhar">Partilhar</button><button class="btn" id="cook" aria-pressed="${document.body.classList.contains("cook")}">Modo cozinha</button></div></div>
     <p class="lead">${esc(r.resumo)}</p>
     <div class="facts"><span>Tempo <b>${esc(r.tempo||"")}</b></span><span>Receita base <b>${r.doses} ${r.doses===1?"pessoa":"pessoas"}</b></span></div>
     <div class="cols">
@@ -304,6 +356,8 @@ function desenhaReceita(){
       ${r.notas&&r.notas.length?`<section><h3>Notas</h3><ul>${r.notas.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
     </div>
     ${r.vinho?`<p class="wine"><b>Vinho:</b> ${esc(r.vinho)}</p>`:""}
+    ${!sb?"":user?`<section class="notas"><h3>As minhas notas</h3><label for="minhaNota" class="estado">Só tu vês estas notas.</label><textarea id="minhaNota" placeholder="Ex.: pus menos açúcar, ficou melhor com mais 5 min de forno…">${esc(notas[r.id]||"")}</textarea><p class="estado" id="notaEstado"></p></section>`
+      :`<section class="notas"><h3>As minhas notas</h3><p>Entra para guardares favoritos e escreveres as tuas notas nesta receita.</p><button class="btn" data-entrar>Entrar</button></section>`}
     <p class="src">Origem: ${esc(r.origem||"")}</p>
   </article>`;
 }
@@ -345,10 +399,16 @@ async function cozinha(on){
 document.addEventListener("visibilitychange", () => { if(document.visibilityState==="visible" && document.body.classList.contains("cook")) cozinha(true); });
 
 /* navegação por #id */
+const PAGINAS = ["conta","enviar","admin"];
 function rota(){
-  const id = location.hash.slice(1), r = R.find(x => x.id === id);
+  const id = location.hash.slice(1);
+  if (/(^|&)error_code=/.test(id)){ history.replaceState(null, "", location.pathname+location.search); aviso(/expired/.test(id) ? "O link de entrada expirou. Pede outro código." : "Não deu para entrar com esse link. Pede outro código.", true); }
+  if (PAGINAS.includes(id)){ atual=null; pagAtual=id; $("#tabs").style.display="none"; pagina(); window.scrollTo(0,0); return; }
+  pagAtual = null;
+  const r = R.find(x => x.id === id);
   if (r) receita(r); else { atual=null; $("#tabs").style.display=""; tabs(); lista(); }
 }
+function redesenha(){ if (pagAtual) pagina(); else if (atual) desenhaReceita(); else { tabs(); lista(); } }
 window.addEventListener("hashchange", rota);
 
 document.addEventListener("click", e => {
@@ -376,7 +436,7 @@ document.addEventListener("click", e => {
   else if (el.id==="donoOk"){ ligaDono(); }
 });
 document.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.ing; if(k!=null){ e.target.checked?riscados.add(+k):riscados.delete(+k); } });
-$("#q").addEventListener("input", e => { pesquisa = e.target.value.trim(); if(atual){ location.hash=""; } else lista(); });
+$("#q").addEventListener("input", e => { pesquisa = e.target.value.trim(); if(atual||pagAtual){ location.hash=""; } else lista(); });
 
 const urlBase = () => location.href.split("#")[0].replace(/index\.html$/,"");
 function textoReceita(){
@@ -417,8 +477,243 @@ async function ligaDono(){
   }catch(e){ token = null; $("#donoMsg").textContent = e.message.startsWith("A chave")||e.message.startsWith("Chave") ? e.message : "Não consegui falar com o GitHub. Tens internet?"; }
 }
 
+/* ---------- contas: login, favoritos, notas, receitas enviadas ---------- */
+const SB_URL = "https://akyosnbxtmfmknaidaxs.supabase.co";
+const SB_KEY = "sb_publishable_j_wMltIwOOS5UMClFuhsSA_EgmQINrb";
+const ADMIN_FILTROS = ["pendente","aprovada","publicada","rejeitada"];
+const NOMES_ESTADO = {pendente:"Pendente", aprovada:"Aprovada", publicada:"Publicada", rejeitada:"Não entrou"};
+let avisouBD = false, adminFiltro = "pendente", enEmail = "", veioDoLink = /access_token=/.test(location.hash);
+const abre = d => { try{ d.showModal(); }catch(e){ d.setAttribute("open",""); } };
+const falhaBD = err => { if (err && !avisouBD){ avisouBD = true; aviso("A base de dados ainda não está pronta.", true); } };
+
+async function iniciaContas(){
+  try{
+    const m = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+    sb = m.createClient(SB_URL, SB_KEY, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, flowType:"implicit", storageKey:"caderno-auth"}});
+    $("#contaBtn").hidden = false;
+    sb.auth.onAuthStateChange((ev, s) => setTimeout(() => mudouSessao(ev, s), 0));
+  }catch(e){ sb = null; }
+}
+async function mudouSessao(ev, s){
+  const novo = s && s.user || null;
+  if (novo && user && novo.id === user.id && ev !== "USER_UPDATED") return;
+  const acabouDeEntrar = !!novo && (ev === "SIGNED_IN" || veioDoLink);
+  veioDoLink = false;
+  if (/access_token=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+  user = novo;
+  if (!user){ perfil = null; admin = false; meusFavs = new Set(); notas = {}; botaoConta(); redesenha(); return; }
+  const [p, a, f, n] = await Promise.all([
+    sb.from("perfis").select("nome,telemovel").eq("id", user.id).maybeSingle(),
+    sb.rpc("is_admin"),
+    sb.from("favoritos").select("receita"),
+    sb.from("notas").select("receita,texto")
+  ]);
+  falhaBD(p.error || f.error || n.error);
+  perfil = p.data || null; admin = !!a.data;
+  meusFavs = new Set((f.data||[]).map(x => x.receita));
+  notas = Object.fromEntries((n.data||[]).map(x => [x.receita, x.texto]));
+  botaoConta();
+  if (acabouDeEntrar){
+    if ($("#entrar").open) $("#entrar").close();
+    if (!perfil || !perfil.nome){ aviso("Entraste! Diz-nos só o teu nome."); location.hash = "conta"; return; }
+    aviso("Olá, "+perfil.nome+"!");
+  }
+  redesenha();
+}
+function botaoConta(){
+  const b = $("#contaBtn");
+  b.textContent = user ? "👤 " + (perfil && perfil.nome ? perfil.nome.split(" ")[0] : "A minha conta") : "Entrar";
+}
+function abreEntrar(porque){
+  $("#enPorque").textContent = porque || "Com conta podes guardar os teus favoritos, escrever notas nas receitas e enviar-me receitas tuas.";
+  $("#enMsg").textContent = ""; $("#enPasso1").hidden = false; $("#enPasso2").hidden = true;
+  $("#enEmail").value = enEmail; abre($("#entrar")); setTimeout(() => $("#enEmail").focus(), 50);
+}
+async function enviarCodigo(){
+  const email = $("#enEmail").value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $("#enMsg").textContent = "Esse email não parece certo."; return; }
+  $("#enMsg").textContent = "A enviar…"; $("#enEnviar").disabled = true;
+  const {error} = await sb.auth.signInWithOtp({email, options:{emailRedirectTo:urlBase(), shouldCreateUser:true}});
+  $("#enEnviar").disabled = false;
+  if (error){ $("#enMsg").textContent = error.status === 429 ? "Foram pedidos demasiados códigos. Espera um bocadinho e tenta outra vez." : "Não consegui enviar: " + error.message; return; }
+  enEmail = email; $("#enPasso1").hidden = true; $("#enPasso2").hidden = false; $("#enMsg").textContent = "";
+  $("#enCodigo").value = ""; setTimeout(() => $("#enCodigo").focus(), 50);
+}
+async function confirmarCodigo(){
+  const token = $("#enCodigo").value.replace(/\D/g, "");
+  if (token.length < 6){ $("#enMsg").textContent = "Escreve o código que recebeste no email."; return; }
+  $("#enMsg").textContent = "A verificar…";
+  const {error} = await sb.auth.verifyOtp({email:enEmail, token, type:"email"});
+  if (error) $("#enMsg").textContent = "Código errado ou expirado. Confirma, ou pede outro.";
+}
+async function sair(){ await sb.auth.signOut(); location.hash = ""; aviso("Saíste da conta."); }
+
+async function toggleAmo(){
+  if (!user){ abreEntrar("Entra para guardares esta receita nos teus favoritos."); return; }
+  const id = atual.id, on = !meusFavs.has(id);
+  on ? meusFavs.add(id) : meusFavs.delete(id); desenhaReceita();
+  const {error} = on ? await sb.from("favoritos").upsert({user_id:user.id, receita:id}) : await sb.from("favoritos").delete().eq("user_id", user.id).eq("receita", id);
+  if (error){ on ? meusFavs.delete(id) : meusFavs.add(id); if (atual && atual.id === id) desenhaReceita(); aviso("Não ficou guardado. Tenta outra vez.", true); }
+  else aviso(on ? "Guardada nos teus favoritos." : "Tirada dos teus favoritos.");
+}
+let notaT = null;
+function notaMudou(txt){
+  const id = atual.id; clearTimeout(notaT);
+  const est = $("#notaEstado"); if (est) est.textContent = "…";
+  notaT = setTimeout(async () => {
+    const t = txt.trim();
+    const {error} = t ? await sb.from("notas").upsert({user_id:user.id, receita:id, texto:t, atualizado:new Date().toISOString()}) : await sb.from("notas").delete().eq("user_id", user.id).eq("receita", id);
+    const e2 = $("#notaEstado");
+    if (error){ if (e2) e2.textContent = "Não ficou guardado. Tens internet?"; return; }
+    if (t) notas[id] = t; else delete notas[id];
+    if (e2 && atual && atual.id === id) e2.textContent = "Guardado ✓";
+  }, 800);
+}
+
+/* páginas: conta, enviar, admin */
+const pag = (titulo, corpo) => `<article class="page" style="--c:#1e3557"><button class="back" data-back>← Voltar ao caderno</button><div class="head"><h1>${titulo}</h1></div>${corpo}</article>`;
+const precisaEntrar = txt => `<p class="lead">${txt}</p><div class="row"><button class="btn" data-entrar>Entrar</button></div>`;
+const dataPt = d => new Date(d).toLocaleDateString("pt-PT", {day:"numeric", month:"short", year:"numeric"});
+function pagina(){
+  if (!sb){ $("#app").innerHTML = pag("Contas", `<p class="lead">As contas não estão disponíveis agora. Confirma que tens internet e recarrega a página.</p>`); return; }
+  if (pagAtual === "conta") pagConta(); else if (pagAtual === "enviar") pagEnviar(); else pagAdmin();
+}
+const camposPerfil = () => `
+  <div class="campo"><label for="pNome">O teu nome</label><input id="pNome" autocomplete="name" maxlength="80" value="${esc(perfil&&perfil.nome||"")}"></div>
+  <div class="campo"><label for="pTel">Telemóvel (opcional)</label><input id="pTel" type="tel" autocomplete="tel" maxlength="20" placeholder="912 345 678" value="${esc(perfil&&perfil.telemovel||"")}"><small>Só eu vejo. Serve para te responder no WhatsApp quando me enviares uma receita.</small></div>`;
+async function pagConta(){
+  if (!user){ $("#app").innerHTML = pag("A minha conta", precisaEntrar("Entra para guardares favoritos, escreveres notas nas receitas e enviares receitas tuas.")); return; }
+  $("#app").innerHTML = pag("A minha conta", `
+    <p class="facts">Entraste como <b>${esc(user.email||"")}</b></p>
+    <div class="form">${camposPerfil()}<div class="row"><button class="btn" data-acao="perfil">Guardar</button></div><p class="msg" id="pMsg"></p></div>
+    <h3>As receitas que me enviaste</h3><div class="subs" id="minhasSubs"><p class="estado">A carregar…</p></div>
+    <div class="row"><a class="btn" href="#enviar">Enviar uma receita</a>${admin?'<a class="btn" href="#admin">Receitas recebidas</a>':""}<button class="btn" data-acao="sair">Sair da conta</button></div>`);
+  const {data, error} = await sb.from("submissoes").select("id,titulo,estado,criado").eq("user_id", user.id).order("criado", {ascending:false});
+  const el = $("#minhasSubs"); if (!el) return;
+  el.innerHTML = error ? `<p class="estado">Não consegui carregar.</p>` : data.length ? data.map(s => `<div class="sub"><h4>${esc(s.titulo)}<span class="pill ${s.estado}">${NOMES_ESTADO[s.estado]}</span></h4><span class="quem">Enviada a ${dataPt(s.criado)}</span></div>`).join("") : `<p class="estado">Ainda nenhuma.</p>`;
+}
+async function guardaPerfil(){
+  const nome = ($("#pNome").value||"").trim(), tel = ($("#pTel").value||"").trim();
+  if (nome.length < 2) return "Escreve o teu nome.";
+  if (tel && tel.replace(/\D/g, "").length < 9) return "Esse número de telemóvel não parece certo.";
+  const {error} = await sb.from("perfis").upsert({id:user.id, nome, telemovel:tel||null});
+  if (error) return "Não ficou guardado: " + error.message;
+  perfil = {nome, telemovel:tel||null}; botaoConta(); return null;
+}
+function pagEnviar(){
+  if (!user){ $("#app").innerHTML = pag("Enviar uma receita", precisaEntrar("Tens uma receita que achas que devia estar no caderno? Entra e manda-ma. Eu vejo, arrumo e ponho-a no site.")); return; }
+  const coz = Object.keys(CORES).sort().map(c => `<option value="${esc(c)}">`).join("");
+  $("#app").innerHTML = pag("Enviar uma receita", `
+    <p class="lead">Manda-me a tua receita. Eu vejo, arrumo e ponho-a no caderno. Usa gramas, ml ou colheres, e números inteiros.</p>
+    <div class="form">
+      ${perfil && perfil.nome ? "" : camposPerfil()}
+      <div class="campo"><label for="sTitulo">Nome da receita</label><input id="sTitulo" maxlength="120" placeholder="Ex.: Arroz de pato da avó"></div>
+      <div class="duplo">
+        <div class="campo"><label for="sCozinha">Cozinha</label><input id="sCozinha" list="cozinhas" maxlength="40" placeholder="Portuguesa"><datalist id="cozinhas">${coz}</datalist></div>
+        <div class="campo"><label for="sDoses">Pessoas</label><input id="sDoses" type="number" min="1" max="50" inputmode="numeric" value="4"></div>
+        <div class="campo"><label for="sTempo">Tempo</label><input id="sTempo" maxlength="40" placeholder="1 h"></div>
+      </div>
+      <div class="campo"><label for="sIng">Ingredientes</label><textarea id="sIng" maxlength="10000" placeholder="Um por linha:&#10;300 g de arroz&#10;1 pato&#10;2 colheres de sopa de azeite"></textarea></div>
+      <div class="campo"><label for="sPassos">Preparação</label><textarea id="sPassos" maxlength="20000" style="min-height:180px" placeholder="Um passo por linha ou por parágrafo"></textarea></div>
+      <div class="campo"><label for="sNotas">Notas (opcional)</label><textarea id="sNotas" maxlength="5000" placeholder="Truques, de onde vem a receita, que vinho combina…"></textarea></div>
+      <div class="row"><button class="btn" data-acao="enviar">Enviar receita</button></div>
+      <p class="msg" id="sMsg"></p>
+    </div>`);
+}
+async function enviaReceita(){
+  const v = id => ($(id) && $(id).value || "").trim(), msg = $("#sMsg");
+  if (!perfil || !perfil.nome){ const e = await guardaPerfil(); if (e){ msg.textContent = e; return; } }
+  const s = {user_id:user.id, titulo:v("#sTitulo"), cozinha:v("#sCozinha")||null, doses:parseInt(v("#sDoses"))||null, tempo:v("#sTempo")||null, ingredientes:v("#sIng"), passos:v("#sPassos"), notas:v("#sNotas")||null};
+  if (s.titulo.length < 2){ msg.textContent = "Falta o nome da receita."; return; }
+  if (!s.ingredientes){ msg.textContent = "Faltam os ingredientes."; return; }
+  if (!s.passos){ msg.textContent = "Falta a preparação."; return; }
+  msg.textContent = "A enviar…";
+  const {error} = await sb.from("submissoes").insert(s);
+  if (error){ msg.textContent = "Não foi enviada: " + error.message; return; }
+  aviso("Receita enviada. Obrigado!"); location.hash = "conta";
+}
+let subsCache = [];
+async function pagAdmin(){
+  if (!user || !admin){ $("#app").innerHTML = pag("Receitas recebidas", user ? `<p class="lead">Esta página é só para o dono do caderno.</p>` : precisaEntrar("Esta página é só para o dono do caderno.")); return; }
+  $("#app").innerHTML = pag("Receitas recebidas", `
+    <div class="filtros">${ADMIN_FILTROS.concat("todas").map(f => `<button class="btn sm" data-afiltro="${f}" aria-pressed="${f===adminFiltro}">${f==="todas"?"Todas":NOMES_ESTADO[f]}</button>`).join("")}</div>
+    <div class="subs" id="subs"><p class="estado">A carregar…</p></div>`);
+  let q = sb.from("submissoes").select("*, perfis(nome,telemovel)").order("criado", {ascending:false});
+  if (adminFiltro !== "todas") q = q.eq("estado", adminFiltro);
+  const {data, error} = await q;
+  const el = $("#subs"); if (!el) return;
+  if (error){ el.innerHTML = `<p class="estado">Não consegui carregar: ${esc(error.message)}</p>`; return; }
+  subsCache = data;
+  el.innerHTML = data.length ? data.map(s => {
+    const p = s.perfis || {}, tel = waNumero(p.telemovel);
+    return `<div class="sub"><h4>${esc(s.titulo)}<span class="pill ${s.estado}">${NOMES_ESTADO[s.estado]}</span></h4>
+      <span class="quem">${esc(p.nome||"Sem nome")} · ${dataPt(s.criado)}${p.telemovel?" · "+esc(p.telemovel):""}${s.cozinha?" · "+esc(s.cozinha):""}${s.doses?" · "+s.doses+" pessoas":""}${s.tempo?" · "+esc(s.tempo):""}</span>
+      <details><summary>Ver receita</summary><p><b>Ingredientes</b></p><pre>${esc(s.ingredientes)}</pre><p><b>Preparação</b></p><pre>${esc(s.passos)}</pre>${s.notas?`<p><b>Notas</b></p><pre>${esc(s.notas)}</pre>`:""}</details>
+      <div class="row">
+        ${tel?`<a class="btn sm wa" target="_blank" rel="noopener" href="${waLink(s)}">WhatsApp</a>`:`<button class="btn sm wa" disabled title="Esta pessoa não deixou telemóvel">Sem telemóvel</button>`}
+        <button class="btn sm" data-copia="${s.id}">Copiar para o Claude</button>
+        ${s.estado!=="aprovada"?`<button class="btn sm" data-sub="${s.id}" data-novo="aprovada">Aprovar</button>`:""}
+        ${s.estado!=="publicada"?`<button class="btn sm" data-sub="${s.id}" data-novo="publicada">Já está no site</button>`:""}
+        ${s.estado!=="rejeitada"?`<button class="btn sm" data-sub="${s.id}" data-novo="rejeitada">Não entra</button>`:""}
+      </div></div>`;
+  }).join("") : `<p class="estado">Nada por aqui.</p>`;
+}
+function waNumero(t){
+  let d = String(t||"").replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  if (d.length === 9 && /^[29]/.test(d)) d = "351" + d;
+  return d.length >= 11 ? d : "";
+}
+function waLink(s){
+  const p = s.perfis || {}, nome = (p.nome||"").split(" ")[0], t = "«"+s.titulo+"»";
+  const txt = {
+    pendente: `Olá ${nome}! Recebi a tua receita ${t} no Caderno de Receitas. Obrigado! Vou dar-lhe uma vista de olhos.`,
+    aprovada: `Olá ${nome}! A tua receita ${t} foi aprovada e vai entrar no Caderno de Receitas em breve. 🙌`,
+    publicada: `Olá ${nome}! A tua receita ${t} já está no Caderno de Receitas: ${urlBase()}`,
+    rejeitada: `Olá ${nome}! Sobre a tua receita ${t} no Caderno de Receitas: `
+  }[s.estado];
+  return "https://wa.me/" + waNumero(p.telemovel) + "?text=" + encodeURIComponent(txt);
+}
+async function mudaEstado(id, novo){
+  const {error} = await sb.from("submissoes").update({estado:novo}).eq("id", id);
+  if (error){ aviso("Não mudou: " + error.message, true); return; }
+  aviso("Marcada como «" + NOMES_ESTADO[novo] + "». Podes avisar no WhatsApp.");
+  if (adminFiltro !== "todas") adminFiltro = novo;
+  pagAdmin();
+}
+async function copiaClaude(id){
+  const s = subsCache.find(x => x.id == id); if (!s) return;
+  const p = s.perfis || {};
+  const txt = `Adiciona esta receita ao caderno (enviada por ${p.nome||"um utilizador"}):\n\n${s.titulo}\nCozinha: ${s.cozinha||"?"} · ${s.doses||"?"} pessoas · ${s.tempo||"?"}\n\nIngredientes:\n${s.ingredientes}\n\nPreparação:\n${s.passos}${s.notas?"\n\nNotas:\n"+s.notas:""}`;
+  try{ await navigator.clipboard.writeText(txt); aviso("Copiada. Cola-a numa conversa com o Claude."); }catch(e){ aviso("Não consegui copiar.", true); }
+}
+
+document.addEventListener("click", async e => {
+  const el = e.target.closest("button,a"); if (!el || !sb) return;
+  if (el.id === "contaBtn"){ user ? (location.hash = "conta") : abreEntrar(); }
+  else if ("entrar" in el.dataset){ abreEntrar(); }
+  else if ("fecha" in el.dataset){ el.closest("dialog").close(); }
+  else if (el.id === "enEnviar"){ enviarCodigo(); }
+  else if (el.id === "enConfirmar"){ confirmarCodigo(); }
+  else if (el.id === "enOutro"){ $("#enPasso1").hidden = false; $("#enPasso2").hidden = true; $("#enMsg").textContent = ""; }
+  else if ("amo" in el.dataset){ toggleAmo(); }
+  else if (el.dataset.acao === "perfil"){ $("#pMsg").textContent = "A guardar…"; const er = await guardaPerfil(); $("#pMsg").textContent = er || "Guardado ✓"; }
+  else if (el.dataset.acao === "sair"){ sair(); }
+  else if (el.dataset.acao === "enviar"){ enviaReceita(); }
+  else if (el.dataset.afiltro){ adminFiltro = el.dataset.afiltro; pagAdmin(); }
+  else if (el.dataset.sub){ mudaEstado(el.dataset.sub, el.dataset.novo); }
+  else if (el.dataset.copia){ copiaClaude(el.dataset.copia); }
+});
+document.addEventListener("input", e => { if (e.target.id === "minhaNota" && user && atual) notaMudou(e.target.value); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  if (e.target.id === "enEmail"){ e.preventDefault(); enviarCodigo(); }
+  else if (e.target.id === "enCodigo"){ e.preventDefault(); confirmarCodigo(); }
+});
+
 rota();
-carregaEstado().then(() => { if (!atual) { tabs(); lista(); } else desenhaReceita(); });
+carregaEstado().then(redesenha);
+iniciaContas();
 if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(() => {}); }
 }
 </script>
