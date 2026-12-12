@@ -158,6 +158,19 @@ textarea{min-height:110px;resize:vertical;line-height:1.5}
 a.btn,a.link{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 a.link{text-decoration:underline;color:var(--soft)}
 .btn:disabled{opacity:.45;cursor:default}
+.vistas{margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin:4px 0 18px}
+.tile{font:inherit;text-align:left;cursor:default;display:flex;flex-direction:column;gap:2px;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none}
+.tile b{font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.tile span{font-weight:700;color:var(--ink)}
+button.tile{cursor:pointer;border-color:color-mix(in srgb,var(--ink) 25%,var(--line))}
+.tile small{color:var(--soft);font-size:13px}
+.top{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:640px}
+.top li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.top a{color:var(--ink);font-weight:700;text-decoration:none}
+.top .barra{grid-column:1/2;height:10px;background:var(--line);border-radius:4px;overflow:hidden}
+.top .barra i{display:block;height:100%;background:#d6336c;border-radius:0 4px 4px 0;min-width:4px}
+.top .num{grid-column:2;grid-row:1/3;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
 .inst{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--cover);color:#fff;border-radius:12px;padding:12px 14px;margin:0 0 16px;box-shadow:0 6px 18px -12px rgba(0,0,0,.5)}
 .inst img{width:44px;height:44px;border-radius:10px;flex:none}
 .inst p{margin:0;flex:1 1 180px;font-weight:700;line-height:1.35}
@@ -326,7 +339,7 @@ function lista(){
         <p>${esc(r.resumo)}</p>
         <span class="meta">${r.doses} ${r.doses===1?"pessoa":"pessoas"} · ${esc(r.tempo||"")}</span>
       </button>`).join("")}</div>` : `<p class="empty">Nada encontrado. Experimenta outra palavra ou o separador Todas.</p>`) +
-    `<p class="foot"><button class="link" id="partilharCaderno">Partilhar o caderno</button><a class="link" href="#enviar">Enviar uma receita</a>${instalada()?"":'<button class="link" data-instalar>Pôr no ecrã inicial</button>'}${admin?'<a class="link" href="#admin">Receitas recebidas</a>':""}${token?"Modo dono ligado.":""}<button class="link" id="donoBtn">${token?"Gerir modo dono":"Modo dono"}</button></p>`;
+    `<p class="foot"><button class="link" id="partilharCaderno">Partilhar o caderno</button><a class="link" href="#enviar">Enviar uma receita</a>${instalada()?"":'<button class="link" data-instalar>Pôr no ecrã inicial</button>'}${admin?'<a class="link" href="#admin">Painel</a>':""}${token?"Modo dono ligado.":""}<button class="link" id="donoBtn">${token?"Gerir modo dono":"Modo dono"}</button></p>`;
 }
 
 const relogio = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>';
@@ -634,7 +647,7 @@ async function pagConta(){
     <p class="facts">Entraste como <b>${esc(user.email||"")}</b></p>
     <div class="form">${camposPerfil()}<div class="row"><button class="btn" data-acao="perfil">Guardar</button></div><p class="msg" id="pMsg"></p></div>
     <h3>As receitas que me enviaste</h3><div class="subs" id="minhasSubs"><p class="estado">A carregar…</p></div>
-    <div class="row"><a class="btn" href="#enviar">Enviar uma receita</a>${admin?'<a class="btn" href="#admin">Receitas recebidas</a>':""}<button class="btn" data-acao="sair">Sair da conta</button></div>`);
+    <div class="row"><a class="btn" href="#enviar">Enviar uma receita</a>${admin?'<a class="btn" href="#admin">Painel</a>':""}<button class="btn" data-acao="sair">Sair da conta</button></div>`);
   const {data, error} = await sb.from("submissoes").select("id,titulo,estado,criado").eq("user_id", user.id).order("criado", {ascending:false});
   const el = $("#minhasSubs"); if (!el) return;
   el.innerHTML = error ? `<p class="estado">Não consegui carregar.</p>` : data.length ? data.map(s => `<div class="sub"><h4>${esc(s.titulo)}<span class="pill ${s.estado}">${NOMES_ESTADO[s.estado]}</span></h4><span class="quem">Enviada a ${dataPt(s.criado)}</span></div>`).join("") : `<p class="estado">Ainda nenhuma.</p>`;
@@ -680,9 +693,54 @@ async function enviaReceita(){
   aviso("Receita enviada. Obrigado!"); location.hash = "conta";
 }
 let subsCache = [];
-async function pagAdmin(){
-  if (!user || !admin){ $("#app").innerHTML = pag("Receitas recebidas", user ? `<p class="lead">Esta página é só para o dono do caderno.</p>` : precisaEntrar("Esta página é só para o dono do caderno.")); return; }
-  $("#app").innerHTML = pag("Receitas recebidas", `
+let adminVista = "resumo";
+const VISTAS = [["resumo","Resumo"],["pessoas","Pessoas"],["recebidas","Receitas recebidas"]];
+const cabAdmin = () => `<div class="filtros vistas">${VISTAS.map(([k,n]) => `<button class="btn" data-vista="${k}" aria-pressed="${k===adminVista}">${n}</button>`).join("")}</div>`;
+const quando = d => { if (!d) return "nunca"; const dias = Math.floor((Date.now() - new Date(d)) / 864e5); return dias < 1 ? "hoje" : dias === 1 ? "ontem" : dias < 30 ? "há " + dias + " dias" : dataPt(d); };
+function pagAdmin(){
+  if (!user || !admin){ $("#app").innerHTML = pag("Painel", user ? `<p class="lead">Esta página é só para o dono do caderno.</p>` : precisaEntrar("Esta página é só para o dono do caderno.")); return; }
+  if (adminVista === "pessoas") pagPessoas(); else if (adminVista === "recebidas") pagRecebidas(); else pagResumo();
+}
+const tituloReceita = id => { const r = R.find(x => x.id === id); return r ? r.titulo : id; };
+async function pagResumo(){
+  $("#app").innerHTML = pag("Painel", cabAdmin() + `<div id="painel"><p class="estado">A carregar…</p></div>`);
+  const [a, b] = await Promise.all([sb.rpc("admin_resumo"), sb.rpc("admin_populares")]);
+  const el = $("#painel"); if (!el) return;
+  if (a.error){ el.innerHTML = `<p class="lead">Falta preparar o painel na base de dados: corre o ficheiro <b>supabase/04-painel.sql</b> no SQL Editor do Supabase.</p>`; return; }
+  const n = a.data, pop = (b.data || []).filter(x => x.favoritos > 0 || x.notas > 0), max = Math.max(1, ...pop.map(x => Number(x.favoritos)));
+  const tile = (v, rot, sub, vista) => `<${vista?`button data-vista="${vista}"`:"div"} class="tile"><b>${v}</b><span>${rot}</span>${sub?`<small>${sub}</small>`:""}</${vista?"button":"div"}>`;
+  el.innerHTML = `<div class="tiles">
+      ${tile(n.pessoas, "pessoas registadas", n.por_confirmar ? n.por_confirmar + " por confirmar o email" : "", "pessoas")}
+      ${tile(n.novas_7d, "novas esta semana")}
+      ${tile(n.ativas_7d, "entraram esta semana")}
+      ${tile(n.pendentes, "receitas por ver", n.recebidas + " recebidas · " + n.publicadas + " publicadas", "recebidas")}
+      ${tile(n.favoritos, "♥ favoritos guardados")}
+      ${tile(n.notas, "notas escritas")}
+    </div>
+    <h3>As mais guardadas</h3>
+    ${pop.length ? `<ol class="top">${pop.map(x => `<li title="${esc(tituloReceita(x.receita))}: ${x.favoritos} ${x.favoritos==1?"favorito":"favoritos"}, ${x.notas} ${x.notas==1?"nota":"notas"}">
+        <a href="#${esc(x.receita)}">${esc(tituloReceita(x.receita))}</a>
+        <span class="barra"><i style="width:${Math.round(100 * x.favoritos / max)}%"></i></span>
+        <span class="num">♥ ${x.favoritos}${x.notas > 0 ? ` · ${x.notas} ${x.notas==1?"nota":"notas"}` : ""}</span></li>`).join("")}</ol>`
+      : `<p class="estado">Ainda ninguém guardou receitas nos favoritos.</p>`}`;
+}
+async function pagPessoas(){
+  $("#app").innerHTML = pag("Painel", cabAdmin() + `<div class="subs" id="pessoas"><p class="estado">A carregar…</p></div>`);
+  const {data, error} = await sb.rpc("admin_pessoas");
+  const el = $("#pessoas"); if (!el) return;
+  if (error){ el.innerHTML = `<p class="lead">Falta preparar o painel na base de dados: corre o ficheiro <b>supabase/04-painel.sql</b> no SQL Editor do Supabase.</p>`; return; }
+  el.innerHTML = `<p class="count">${data.length} ${data.length===1?"pessoa":"pessoas"}</p>` + data.map(u => {
+    const tel = waNumero(u.telemovel);
+    return `<div class="sub"><h4>${esc(u.nome || "Sem nome")}${u.confirmado ? "" : '<span class="pill pendente">Email por confirmar</span>'}</h4>
+      <span class="quem">${esc(u.email || "")}${u.telemovel ? " · " + esc(u.telemovel) : ""}</span><br>
+      <span class="quem">Registou-se ${quando(u.criado)} · última entrada ${quando(u.ultimo_login)}</span><br>
+      <span class="quem">♥ ${u.favoritos} · ${u.notas} ${u.notas==1?"nota":"notas"} · ${u.receitas} ${u.receitas==1?"receita enviada":"receitas enviadas"}</span>
+      ${tel ? `<div class="row"><a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent("Olá " + (u.nome || "").split(" ")[0] + "! ")}">WhatsApp</a></div>` : ""}
+    </div>`;
+  }).join("");
+}
+async function pagRecebidas(){
+  $("#app").innerHTML = pag("Painel", cabAdmin() + `
     <div class="filtros">${ADMIN_FILTROS.concat("todas").map(f => `<button class="btn sm" data-afiltro="${f}" aria-pressed="${f===adminFiltro}">${f==="todas"?"Todas":NOMES_ESTADO[f]}</button>`).join("")}</div>
     <div class="subs" id="subs"><p class="estado">A carregar…</p></div>`);
   let q = sb.from("submissoes").select("*, perfis(nome,telemovel)").order("criado", {ascending:false});
@@ -727,13 +785,13 @@ async function mudaEstado(id, novo){
   if (error){ aviso("Não mudou: " + error.message, true); return; }
   aviso("Marcada como «" + NOMES_ESTADO[novo] + "». Podes avisar no WhatsApp.");
   if (adminFiltro !== "todas") adminFiltro = novo;
-  pagAdmin();
+  pagRecebidas();
 }
 async function apagaSub(el){
   if (el.dataset.certo !== "1"){ el.dataset.certo = "1"; el.textContent = "Apagar mesmo?"; el.classList.add("certo"); setTimeout(() => { if (el.isConnected){ el.dataset.certo = ""; el.textContent = "Apagar"; el.classList.remove("certo"); } }, 4000); return; }
   const {error} = await sb.from("submissoes").delete().eq("id", el.dataset.apaga);
   if (error){ aviso("Não apagou: " + error.message, true); return; }
-  aviso("Apagada."); pagAdmin();
+  aviso("Apagada."); pagRecebidas();
 }
 async function copiaClaude(id){
   const s = subsCache.find(x => x.id == id); if (!s) return;
@@ -754,7 +812,8 @@ document.addEventListener("click", async e => {
   else if (el.dataset.acao === "perfil"){ $("#pMsg").textContent = "A guardar…"; const er = await guardaPerfil(); $("#pMsg").textContent = er || "Guardado ✓"; }
   else if (el.dataset.acao === "sair"){ sair(); }
   else if (el.dataset.acao === "enviar"){ enviaReceita(); }
-  else if (el.dataset.afiltro){ adminFiltro = el.dataset.afiltro; pagAdmin(); }
+  else if (el.dataset.afiltro){ adminFiltro = el.dataset.afiltro; pagRecebidas(); }
+  else if (el.dataset.vista){ e.preventDefault(); adminVista = el.dataset.vista; pagAdmin(); window.scrollTo(0,0); }
   else if (el.dataset.sub){ mudaEstado(el.dataset.sub, el.dataset.novo); }
   else if (el.dataset.copia){ copiaClaude(el.dataset.copia); }
   else if (el.dataset.apaga){ apagaSub(el); }
