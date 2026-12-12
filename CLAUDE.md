@@ -5,7 +5,7 @@ Site estático (PWA) publicado no GitHub Pages a partir do ramo `main`, pasta ra
 - `receitas.js` — todas as receitas (`window.RECEITAS`). O formato está explicado no topo do ficheiro.
 - `index.html` — a app toda (lista, separadores por cozinha, «Já fiz», porções, temporizadores, modo cozinha).
 - `estado.json` — listas `feitas` e `favoritas` (ids). O João muda-as na app em «Modo dono» (chave fine-grained do GitHub guardada só no telemóvel, que grava este ficheiro pela API). Não há campo `feita` nas receitas.
-- Contas (Supabase, projeto `akyosnbxtmfmknaidaxs`): login por código/link no email; cada utilizador tem ♥ favoritos e notas privadas; pode enviar receitas (`#enviar`), que o João vê em `#admin` com botão de WhatsApp (wa.me) e «Copiar para o Claude». O SQL está em `supabase/`. As «Favoritas do João» continuam em `estado.json`.
+- Contas (Supabase, projeto `akyosnbxtmfmknaidaxs`): login por código/link no email; cada utilizador tem ♥ favoritos e notas privadas; pode enviar receitas (`#enviar`), que o João vê em `#admin` com botão de WhatsApp (wa.me) e «Copiar para o Claude». O SQL está em `supabase/` (03 = avisos no WhatsApp do João via CallMeBot, com a chave em `privado.config`). As «Favoritas do João» continuam em `estado.json`.
 - `sw.js` — funcionamento offline (rede primeiro, cache como reserva). Mudar `CACHE` só se for preciso forçar limpeza.
 
 ## Regras para receitas

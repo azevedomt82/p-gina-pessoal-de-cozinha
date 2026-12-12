@@ -158,6 +158,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.5}
 a.btn,a.link{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 a.link{text-decoration:underline;color:var(--soft)}
 .btn:disabled{opacity:.45;cursor:default}
+.btn.apaga{border-color:#c3302b;color:#c3302b}.btn.apaga.certo{background:#c3302b;color:#fff}
 </style>
 </head>
 <body>
@@ -655,6 +656,7 @@ async function pagAdmin(){
         ${s.estado!=="aprovada"?`<button class="btn sm" data-sub="${s.id}" data-novo="aprovada">Aprovar</button>`:""}
         ${s.estado!=="publicada"?`<button class="btn sm" data-sub="${s.id}" data-novo="publicada">Já está no site</button>`:""}
         ${s.estado!=="rejeitada"?`<button class="btn sm" data-sub="${s.id}" data-novo="rejeitada">Não entra</button>`:""}
+        ${s.estado==="rejeitada"||s.estado==="publicada"?`<button class="btn sm apaga" data-apaga="${s.id}">Apagar</button>`:""}
       </div></div>`;
   }).join("") : `<p class="estado">Nada por aqui.</p>`;
 }
@@ -681,6 +683,12 @@ async function mudaEstado(id, novo){
   if (adminFiltro !== "todas") adminFiltro = novo;
   pagAdmin();
 }
+async function apagaSub(el){
+  if (el.dataset.certo !== "1"){ el.dataset.certo = "1"; el.textContent = "Apagar mesmo?"; el.classList.add("certo"); setTimeout(() => { if (el.isConnected){ el.dataset.certo = ""; el.textContent = "Apagar"; el.classList.remove("certo"); } }, 4000); return; }
+  const {error} = await sb.from("submissoes").delete().eq("id", el.dataset.apaga);
+  if (error){ aviso("Não apagou: " + error.message, true); return; }
+  aviso("Apagada."); pagAdmin();
+}
 async function copiaClaude(id){
   const s = subsCache.find(x => x.id == id); if (!s) return;
   const p = s.perfis || {};
@@ -703,6 +711,7 @@ document.addEventListener("click", async e => {
   else if (el.dataset.afiltro){ adminFiltro = el.dataset.afiltro; pagAdmin(); }
   else if (el.dataset.sub){ mudaEstado(el.dataset.sub, el.dataset.novo); }
   else if (el.dataset.copia){ copiaClaude(el.dataset.copia); }
+  else if (el.dataset.apaga){ apagaSub(el); }
 });
 document.addEventListener("input", e => { if (e.target.id === "minhaNota" && user && atual) notaMudou(e.target.value); });
 document.addEventListener("keydown", e => {
