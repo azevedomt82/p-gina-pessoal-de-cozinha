@@ -2038,5 +2038,48 @@ window.RECEITAS = [
     "As sementes de funcho dão o sabor de salsicha italiana se usares carne de porco simples.",
     "Fica ótima no dia seguinte e congela bem."
   ]
+},
+{
+  id: "bolo-de-laranja-rodelas-em-calda",
+  titulo: "Bolo de Laranja com Rodelas em Calda",
+  cozinha: "Portuguesa",
+  tipo: "Bolo",
+  resumo: "Húmido, de óleo e com muita raspa, coberto de rodelas de laranja cozidas em calda e regado com essa calda.",
+  doses: 10,
+  tempo: "30 min + 45 min de forno + 1 h a arrefecer",
+  origem: "Do It Gastro (doitgastro.com/bolo-de-laranja). Forma, ordem da massa e acabamento são suposições do Claude.",
+  ingredientes: [
+    {q:240,u:"ml",n:"água",grupo:"Rodelas em calda"},
+    {q:100,u:"g",n:"açúcar",grupo:"Rodelas em calda"},
+    {q:3,u:"un",n:"laranja em rodelas finas, com casca",np:"laranjas em rodelas finas, com casca",grupo:"Rodelas em calda"},
+    {q:3,u:"un",n:"ovo",np:"ovos",grupo:"Bolo"},
+    {q:200,u:"g",n:"açúcar",grupo:"Bolo"},
+    {q:3,u:"un",n:"laranja, só a raspa",np:"laranjas, só a raspa",grupo:"Bolo"},
+    {q:1,u:"cc",n:"extrato de baunilha",grupo:"Bolo"},
+    {q:220,u:"g",n:"óleo vegetal",grupo:"Bolo"},
+    {q:180,u:"ml",n:"sumo de laranja",grupo:"Bolo"},
+    {q:300,u:"g",n:"farinha",grupo:"Bolo"},
+    {q:1,u:"cc",n:"fermento em pó (4 g)",grupo:"Bolo"},
+    {q:1,u:"pitada",n:"sal",grupo:"Bolo"}
+  ],
+  passos: [
+    {t:"Rodelas em calda", x:"Leva ao lume {0} com {1} até o açúcar dissolver. Junta {2} e coze em lume brando até a casca ficar macia e translúcida.", s:1800},
+    {t:"Forno", x:"180 °C. Forma redonda de 24 cm, untada e forrada com papel vegetal."},
+    {t:"Bater ovos", x:"Bate {3} com {4}, {5} e {6} até ficar claro e fofo.", s:300},
+    {t:"Líquidos", x:"Em velocidade baixa, junta {7} em fio e depois {8}."},
+    {t:"Secos", x:"Peneira {9} com {10} e {11} e envolve com a espátula só até não haver grumos."},
+    {t:"Forno", x:"Verte na forma e coze até o palito sair seco. Começa a espreitar aos 40 minutos.", s:2700},
+    {t:"Cobrir e regar", x:"Com o bolo ainda morno, desenforma, pica a superfície com um palito, arruma as rodelas por cima e rega aos poucos com a calda que sobrou."},
+    {t:"Arrefecer", x:"Deixa arrefecer por completo para absorver a calda toda.", s:3600}
+  ],
+  porque: [
+    "O bolo morno e picado absorve a calda; frio, ela fica à superfície.",
+    "Pouco fermento e muito óleo dão um bolo mais denso e húmido."
+  ],
+  notas: [
+    "Mais fofo: usa 2 colheres de chá de fermento.",
+    "Alternativa: rodelas no fundo da forma forrada, massa por cima e desenforma virado, estilo bolo invertido.",
+    "Usa laranjas sem cera e lava-as bem, porque a casca vai toda."
+  ]
 }
 ];
