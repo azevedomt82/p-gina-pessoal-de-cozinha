@@ -236,7 +236,9 @@ window.RECEITAS = [
     {t:"Frigorífico", x:"Tapa com película e leva ao frigorífico pelo menos 3 horas. O ideal são 12.", s:10800},
     {t:"Servir", x:"Antes de servir, polvilha com {6} por uma peneira fina."}
   ],
-  porque: ["As claras em castelo são o que dá leveza ao creme: envolve-as devagar para não perderem o ar."],
+  porque: [
+    "As claras em castelo são o que dá leveza ao creme: envolve-as devagar para não perderem o ar."
+  ],
   notas: [
     "Em vez de palitos: bolachas de manteiga, Speculoos ou brioche.",
     "Em vez de café: chocolate quente, sumo de frutos vermelhos ou caramelo salgado.",
@@ -321,7 +323,9 @@ window.RECEITAS = [
     {t:"Acertar", x:"Espreme meia lima por cima, prova e acerta o sal e o picante."},
     {t:"Montar", x:"Aquece {12} a seco noutra frigideira, 30 segundos de cada lado, e guarda-as num pano. Recheia e põe por cima {13}. Serve com o resto da lima aos gomos."}
   ],
-  porque: ["Não mexer a carne no início cria a crosta tostada (reação de Maillard). Mexida cedo demais, coze nos próprios sucos."]
+  porque: [
+    "Não mexer a carne no início cria a crosta tostada (reação de Maillard). Mexida cedo demais, coze nos próprios sucos."
+  ]
 },
 {
   id: "shot-de-limao-e-azeite",
@@ -407,8 +411,12 @@ window.RECEITAS = [
     {t:"Temperar", x:"Junta o pimento, {3} picado ou esmagado, {6}, {7} e {8}. Mistura: o sal puxa o sumo do tomate e da cebola."},
     {t:"Regar e repousar", x:"Rega com {4} e {5}, mexe e deixa repousar à temperatura ambiente.", s:1800}
   ],
-  porque: ["O molhinho vem do repouso com sal: o tomate e a cebola largam água sozinhos."],
-  notas: ["Ótima com peixe grelhado ou só com pão para molhar."]
+  porque: [
+    "O molhinho vem do repouso com sal: o tomate e a cebola largam água sozinhos."
+  ],
+  notas: [
+    "Ótima com peixe grelhado ou só com pão para molhar."
+  ]
 },
 {
   id: "quindins",
@@ -470,7 +478,9 @@ window.RECEITAS = [
     "Mais gemas dão mais densidade e riqueza.",
     "A ventoinha seca a superfície depressa demais."
   ],
-  notas: ["Sem ramequins, forma de queques e uns 30 min de forno."]
+  notas: [
+    "Sem ramequins, forma de queques e uns 30 min de forno."
+  ]
 },
 {
   id: "petit-gateau-de-leite-condensado",
@@ -597,7 +607,9 @@ window.RECEITAS = [
     {t:"Temperar", x:"Prova e acerta sal, pimenta e limão; {6} se quiseres picante. A sardinha já tem sal."},
     {t:"Finalizar", x:"Envolve {8} sem triturar e leva ao frigorífico.", s:1800}
   ],
-  porque: ["A manteiga, em vez de maionese, dá uma textura mais rica e um sabor mais clássico."]
+  porque: [
+    "A manteiga, em vez de maionese, dá uma textura mais rica e um sabor mais clássico."
+  ]
 },
 {
   id: "pate-de-atum",
@@ -624,7 +636,9 @@ window.RECEITAS = [
     {t:"Temperar", x:"Acerta sal, pimenta e limão. Muito espesso? Mais uma colher de maionese ou umas gotas de azeite."},
     {t:"Finalizar", x:"Envolve {7} sem triturar e leva ao frigorífico.", s:1800}
   ],
-  notas: ["Atum em azeite tem mais sabor do que em água. Para mais leve, troca parte da maionese por iogurte grego."]
+  notas: [
+    "Atum em azeite tem mais sabor do que em água. Para mais leve, troca parte da maionese por iogurte grego."
+  ]
 },
 {
   id: "panquecas-de-cebola",
@@ -653,7 +667,9 @@ window.RECEITAS = [
     {t:"Fritar", x:"Aquece {6} em lume médio-alto. Põe montinhos de 2 ou 3 rodelas, achata e frita 3 a 4 min de cada lado.", s:210},
     {t:"Servir", x:"Escorre em papel. Mistura {7} com {8} para o molho e serve logo, ainda estaladiças."}
   ],
-  notas: ["Uma pitada de colorau fumado ou parmesão ralado na massa ficam bem."]
+  notas: [
+    "Uma pitada de colorau fumado ou parmesão ralado na massa ficam bem."
+  ]
 },
 {
   id: "pannacotta-de-pessego",
@@ -713,8 +729,12 @@ window.RECEITAS = [
     {t:"Distribuir", x:"Divide por 6 taças e deixa arrefecer à temperatura ambiente.", s:1200},
     {t:"Frio", x:"Frigorífico até estar firme mas a tremer, idealmente de véspera.", s:14400}
   ],
-  porque: ["A tradicional é só com natas, sem leite: é isso que lhe dá riqueza e a textura sedosa."],
-  notas: ["Para desenformar, passa uma faca fina à volta e vira sobre o prato."]
+  porque: [
+    "A tradicional é só com natas, sem leite: é isso que lhe dá riqueza e a textura sedosa."
+  ],
+  notas: [
+    "Para desenformar, passa uma faca fina à volta e vira sobre o prato."
+  ]
 },
 {
   id: "omelete-no-microondas",
@@ -736,7 +756,9 @@ window.RECEITAS = [
     {t:"Raspar as bordas", x:"Puxa para dentro o que ficou nas bordas, para não queimar."},
     {t:"Micro-ondas", x:"Potência máxima. Num micro-ondas potente, espreita aos 40 segundos: quer-se fofa, não borrachenta.", s:60}
   ],
-  notas: ["Tira quando a superfície estiver firme mas ainda húmida por dentro. Cebolinho ou queijo ralado no fim."]
+  notas: [
+    "Tira quando a superfície estiver firme mas ainda húmida por dentro. Cebolinho ou queijo ralado no fim."
+  ]
 },
 {
   id: "mojito-classico",
@@ -761,7 +783,9 @@ window.RECEITAS = [
     {t:"Gelo e gás", x:"Enche com {5} e completa com {4}. Mexe uma vez de baixo para cima."},
     {t:"Servir", x:"Um raminho de hortelã e palhinha. Serve logo."}
   ],
-  notas: ["Com rum envelhecido fica mais encorpado e com um toque de baunilha. Para o clássico cubano, 40 ml de rum."]
+  notas: [
+    "Com rum envelhecido fica mais encorpado e com um toque de baunilha. Para o clássico cubano, 40 ml de rum."
+  ]
 },
 {
   id: "marinada-limao-mel-ervas",
@@ -788,8 +812,12 @@ window.RECEITAS = [
     {t:"Marinar", x:"Frango num saco ou caixa, bem coberto pela marinada, no frigorífico.", s:7200},
     {t:"Cozinhar", x:"Grelha, assa ou salteia. Guarda um pouco de marinada limpa (que não tocou no frango cru) para pincelar só nos últimos 8 a 10 minutos."}
   ],
-  porque: ["O mel carameliza depressa e queima antes de o frango estar cozinhado por dentro: por isso entra só no fim."],
-  notas: ["Peito: 2 a 4 h. Coxas e pernas aguentam até 12 h, porque resistem melhor à acidez do limão."]
+  porque: [
+    "O mel carameliza depressa e queima antes de o frango estar cozinhado por dentro: por isso entra só no fim."
+  ],
+  notas: [
+    "Peito: 2 a 4 h. Coxas e pernas aguentam até 12 h, porque resistem melhor à acidez do limão."
+  ]
 },
 {
   id: "manteiga-de-alho-e-ervas",
@@ -814,7 +842,9 @@ window.RECEITAS = [
     {t:"Misturar", x:"Amassa {0} com um garfo, com o alho, {2}, {3}, {4}, {5} e {6}, até ficar homogéneo."},
     {t:"Enrolar", x:"Enrola em película aderente em forma de rolo, torce as pontas e leva ao frigorífico.", s:3600}
   ],
-  notas: ["1 semana no frigorífico, 2 meses no congelador. O cebolinho do jardim serve na perfeição."]
+  notas: [
+    "1 semana no frigorífico, 2 meses no congelador. O cebolinho do jardim serve na perfeição."
+  ]
 },
 {
   id: "manteiga-de-anchova-e-limao",
@@ -839,7 +869,9 @@ window.RECEITAS = [
     {t:"Misturar", x:"Amassa {0} com a anchova, o alho, {2}, {3}, {5} e {6}."},
     {t:"Enrolar", x:"Enrola em película em forma de rolo e leva ao frigorífico.", s:3600}
   ],
-  notas: ["Em tostinhas com tomate-cereja por cima. Sabe a umami, não a peixe."]
+  notas: [
+    "Em tostinhas com tomate-cereja por cima. Sabe a umami, não a peixe."
+  ]
 },
 {
   id: "manteiga-de-queijo-azul-e-nozes",
@@ -863,7 +895,9 @@ window.RECEITAS = [
     {t:"Misturar", x:"Amassa {0} com {1} esfarelado, {3}, {4} e {5}. Pode ficar com pedacinhos de queijo. As nozes entram no fim."},
     {t:"Enrolar", x:"Enrola em película e leva ao frigorífico.", s:3600}
   ],
-  notas: ["Ainda melhor com uma fatia de pera ou figo por cima da tostinha."]
+  notas: [
+    "Ainda melhor com uma fatia de pera ou figo por cima da tostinha."
+  ]
 },
 {
   id: "lulas-recheadas-a-transmontana",
@@ -899,8 +933,14 @@ window.RECEITAS = [
     {t:"Cozinhar as lulas", x:"Lulas no molho, tampa e lume muito brando, a borbulhar devagar, nunca a ferver. Vira a meio.", s:1650},
     {t:"Servir", x:"Tira o louro e os palitos. Salsa por cima, arroz de tomate ou batata cozida, e pão para o molho."}
   ],
-  porque: ["O ovo liga o recheio e dá-lhe uma textura compacta.", "O colorau é o que dá o toque transmontano."],
-  notas: ["Um tinto de Trás-os-Montes ou do Douro barato é perfeito para o molho.", "Lulas, não potas: as potas são mais densas e fibrosas."]
+  porque: [
+    "O ovo liga o recheio e dá-lhe uma textura compacta.",
+    "O colorau é o que dá o toque transmontano."
+  ],
+  notas: [
+    "Um tinto de Trás-os-Montes ou do Douro barato é perfeito para o molho.",
+    "Lulas, não potas: as potas são mais densas e fibrosas."
+  ]
 },
 {
   id: "linguine-de-salmao-com-limao",
@@ -931,8 +971,12 @@ window.RECEITAS = [
     {t:"Juntar", x:"Junta a massa e envolve com pinças, com mais água se for preciso. Junta o salmão."},
     {t:"Servir", x:"Desliga, junta {6}, acerta sal e pimenta e serve logo. {9} se quiseres."}
   ],
-  porque: ["O amido da água da massa é que faz um molho sedoso sem natas."],
-  notas: ["Com salmão fumado: salta o passo do peixe e junta-o no fim só para aquecer."]
+  porque: [
+    "O amido da água da massa é que faz um molho sedoso sem natas."
+  ],
+  notas: [
+    "Com salmão fumado: salta o passo do peixe e junta-o no fim só para aquecer."
+  ]
 },
 {
   id: "limao-cheong",
@@ -1057,7 +1101,9 @@ window.RECEITAS = [
     {t:"Juntar", x:"Tudo na wok com o molho, em lume médio, até a massa o absorver.", s:150},
     {t:"Finalizar", x:"Acerta soja, sésamo ou pimenta. {9} e {10} por cima."}
   ],
-  notas: ["Legumes à vontade (pimento, brócolos). Camarão ou tofu em vez de carne. Come-se morno ou à temperatura ambiente."]
+  notas: [
+    "Legumes à vontade (pimento, brócolos). Camarão ou tofu em vez de carne. Come-se morno ou à temperatura ambiente."
+  ]
 },
 {
   id: "japchae-legumes-separados",
@@ -1100,8 +1146,12 @@ window.RECEITAS = [
     {t:"Juntar", x:"Tudo na wok com o resto do molho, em lume médio, só para juntar os sabores.", s:120},
     {t:"Finalizar", x:"Acerta e põe {9} e {10} por cima."}
   ],
-  porque: ["Cada legume tem o seu tempo: separados, nenhum fica cru nem mole."],
-  notas: ["Na indução não há wok hei verdadeiro, mas no japchae isso pesa pouco."]
+  porque: [
+    "Cada legume tem o seu tempo: separados, nenhum fica cru nem mole."
+  ],
+  notas: [
+    "Na indução não há wok hei verdadeiro, mas no japchae isso pesa pouco."
+  ]
 },
 {
   id: "guacamole",
@@ -1128,8 +1178,12 @@ window.RECEITAS = [
     {t:"Temperar", x:"Junta {6}, {1}, a cebola, {3}, {4} e {5}. Envolve, prova e acerta sal e lima."},
     {t:"Repouso", x:"Película encostada à superfície e 10 minutos antes de servir.", s:600}
   ],
-  porque: ["O caroço lá dentro é mito: o que impede o escurecimento é a película colada à superfície, sem ar."],
-  notas: ["Sem jalapeño fica suave; com alho esmagado, mais intenso. Com nachos, tacos ou pita torrada."]
+  porque: [
+    "O caroço lá dentro é mito: o que impede o escurecimento é a película colada à superfície, sem ar."
+  ],
+  notas: [
+    "Sem jalapeño fica suave; com alho esmagado, mais intenso. Com nachos, tacos ou pita torrada."
+  ]
 },
 {
   id: "gnocchi-pesto-vermelho",
@@ -1209,8 +1263,13 @@ window.RECEITAS = [
     {t:"Fritar", x:"Pega cada flor pelo pé, passa no polme frio e frita 3 a 4 de cada vez, a virar a meio.", s:180},
     {t:"Servir", x:"Escorre em papel e serve logo, com flor de sal por cima."}
   ],
-  porque: ["Polme frio com gás, pouco batido, em óleo quente: é o choque de temperatura que o torna estaladiço."],
-  notas: ["Sem anchova fica mais suave; raspa de limão ou hortelã na ricotta dão frescura.", "Aparecem no verão em mercados; se tens courgetes no jardim, tens flores."]
+  porque: [
+    "Polme frio com gás, pouco batido, em óleo quente: é o choque de temperatura que o torna estaladiço."
+  ],
+  notas: [
+    "Sem anchova fica mais suave; raspa de limão ou hortelã na ricotta dão frescura.",
+    "Aparecem no verão em mercados; se tens courgetes no jardim, tens flores."
+  ]
 },
 {
   id: "farinheira-a-bras",
@@ -1240,7 +1299,9 @@ window.RECEITAS = [
     {t:"Ligar", x:"Lume bem baixo. Junta {1}, mistura e deita logo os ovos. Mexe sem parar até ficarem cremosos e ligarem tudo.", s:120},
     {t:"Servir", x:"Tira do lume ainda cremoso. Prova e só então acerta o sal. {7} e {6} por cima."}
   ],
-  notas: ["Guarda um punhado de batata palha para pôr por cima no prato, se gostares estaladiço."]
+  notas: [
+    "Guarda um punhado de batata palha para pôr por cima no prato, se gostares estaladiço."
+  ]
 },
 {
   id: "crumble-de-maca",
@@ -1273,7 +1334,10 @@ window.RECEITAS = [
     {t:"Forno", x:"Até a cobertura dourar e a fruta borbulhar nas bordas.", s:2250},
     {t:"Repousar", x:"5 minutos fora do forno antes de servir.", s:300}
   ],
-  notas: ["Quente, com gelado de baunilha ou natas batidas.", "A farofa pode ficar feita no frigorífico até ir ao forno."]
+  notas: [
+    "Quente, com gelado de baunilha ou natas batidas.",
+    "A farofa pode ficar feita no frigorífico até ir ao forno."
+  ]
 },
 {
   id: "costeletas-de-porco-cebola-maca",
@@ -1304,7 +1368,9 @@ window.RECEITAS = [
     {t:"Acabar", x:"Costeletas de volta, por cima da cebola e da maçã. Lume baixo, tapa, até estarem no ponto.", s:240},
     {t:"Servir", x:"Repousa 2 a 3 minutos e serve com a cebola, a maçã e o molho por cima."}
   ],
-  porque: ["O óleo aguenta mais calor do que o azeite: sela sem fumo nem amargo."]
+  porque: [
+    "O óleo aguenta mais calor do que o azeite: sela sem fumo nem amargo."
+  ]
 },
 {
   id: "chilli-con-carne",
@@ -1341,8 +1407,12 @@ window.RECEITAS = [
     {t:"Feijão e chocolate", x:"Junta {1} e {13}. Mais 10 minutos destapado. Acerta sal e picante.", s:600},
     {t:"Servir", x:"Com arroz branco, nachos ou pão de milho. Natas azedas, coentros e cheddar por cima."}
   ],
-  porque: ["O chocolate negro dá profundidade sem saber a doce."],
-  notas: ["Melhor no dia seguinte e congela bem. Mais picante: malagueta fresca com as especiarias."]
+  porque: [
+    "O chocolate negro dá profundidade sem saber a doce."
+  ],
+  notas: [
+    "Melhor no dia seguinte e congela bem. Mais picante: malagueta fresca com as especiarias."
+  ]
 },
 {
   id: "cheesecake-chocolate-proteico",
@@ -1370,7 +1440,9 @@ window.RECEITAS = [
     {t:"Arrefecer", x:"À temperatura ambiente antes do frigorífico.", s:3600},
     {t:"Frigorífico", x:"Pelo menos 8 horas, idealmente de véspera.", s:28800}
   ],
-  porque: ["É o frio que lhe dá a textura de cheesecake."],
+  porque: [
+    "É o frio que lhe dá a textura de cheesecake."
+  ],
   notas: [
     "Forma de 20 cm: fica mais baixo, começa a ver aos 35 min.",
     "Com amêndoa fica mais húmido; com aveia, mais firme.",
@@ -1410,7 +1482,9 @@ window.RECEITAS = [
     {t:"Cozinhar", x:"Junta {9}, {8} e {10}, tempera com {12}. Ferve, baixa o lume e cozinha meio tapado até o frango estar macio.", s:1200},
     {t:"Servir", x:"Acerta o sal, {14} e {13} por cima."}
   ],
-  notas: ["Com arroz basmati ou naan. Picante: malagueta no passo das especiarias. Vegetariano: grão e batata-doce."]
+  notas: [
+    "Com arroz basmati ou naan. Picante: malagueta no passo das especiarias. Vegetariano: grão e batata-doce."
+  ]
 },
 {
   id: "caril-de-frango-com-cajus",
@@ -1529,8 +1603,12 @@ window.RECEITAS = [
     {t:"Ganache", x:"Aquece {12} até quase ferver, verte sobre {11} picado, espera 2 minutos e mexe até ficar liso.", s:120},
     {t:"Cobrir", x:"Com o bolo frio, verte a ganache por cima e deixa escorrer. Deixa assentar.", s:900}
   ],
-  porque: ["O café realça o chocolate sem se notar. Água quente também serve."],
-  notas: ["Bem tapado, aguenta 3 dias."]
+  porque: [
+    "O café realça o chocolate sem se notar. Água quente também serve."
+  ],
+  notas: [
+    "Bem tapado, aguenta 3 dias."
+  ]
 },
 {
   id: "bolo-de-chocolate-simples",
@@ -1562,8 +1640,12 @@ window.RECEITAS = [
     {t:"Forno", x:"Verte na forma e coze.", s:2400},
     {t:"Verificar", x:"Palito quase limpo, com migalhas húmidas. Desenforma numa grelha."}
   ],
-  porque: ["A água quente dissolve o cacau e mantém o bolo húmido."],
-  notas: ["Bem tapado, 3 dias. Açúcar em pó por cima antes de servir."]
+  porque: [
+    "A água quente dissolve o cacau e mantém o bolo húmido."
+  ],
+  notas: [
+    "Bem tapado, 3 dias. Açúcar em pó por cima antes de servir."
+  ]
 },
 {
   id: "bolo-de-cenoura-paulinha",
@@ -1589,7 +1671,9 @@ window.RECEITAS = [
     {t:"Forno", x:"Até o palito sair seco.", s:2400},
     {t:"Desenformar", x:"Deixa arrefecer antes de desenformar.", s:600}
   ],
-  notas: ["O original vem em chávenas (de chá, uns 240 ml); as gramas são aproximadas."]
+  notas: [
+    "O original vem em chávenas (de chá, uns 240 ml); as gramas são aproximadas."
+  ]
 },
 {
   id: "bolo-de-cenoura-leve",
@@ -1627,7 +1711,9 @@ window.RECEITAS = [
     {t:"Cobertura", x:"Mistura {12}, {13}, {14}, {15} e adoçante. Prova e acerta o doce."},
     {t:"Cortar", x:"Cobre o bolo frio e corta em 9 quadrados."}
   ],
-  notas: ["Por quadrado: cerca de 160 kcal e 13 g de proteína."]
+  notas: [
+    "Por quadrado: cerca de 160 kcal e 13 g de proteína."
+  ]
 },
 {
   id: "batatas-assadas-kenji",
@@ -1657,8 +1743,12 @@ window.RECEITAS = [
     {t:"Forno, 2.ª fase", x:"Solta-as com uma espátula fina e vira. Continua, a virar 2 ou 3 vezes, até estarem douradas de todos os lados.", s:2100},
     {t:"Servir", x:"Envolve com o alho e o alecrim guardados e {6}. Acerta o sal e serve logo."}
   ],
-  porque: ["O bicarbonato torna a água alcalina e desfaz a pectina da superfície: é essa pasta que fica estaladiça."],
-  notas: ["Batata farinhenta (Agria). As de cozer são aguadas demais."]
+  porque: [
+    "O bicarbonato torna a água alcalina e desfaz a pectina da superfície: é essa pasta que fica estaladiça."
+  ],
+  notas: [
+    "Batata farinhenta (Agria). As de cozer são aguadas demais."
+  ]
 },
 {
   id: "batatas-a-murro",
@@ -1691,7 +1781,10 @@ window.RECEITAS = [
     {t:"Assar", x:"Até estarem douradas e estaladiças; vira-as aos dois terços do tempo.", s:1800},
     {t:"Servir", x:"Rega com o molho e serve logo."}
   ],
-  notas: ["Com a pele seguram melhor ao esmagar.", "O molho pode ficar feito antes, à temperatura ambiente."]
+  notas: [
+    "Com a pele seguram melhor ao esmagar.",
+    "O molho pode ficar feito antes, à temperatura ambiente."
+  ]
 },
 {
   id: "bacalhau-a-bras-com-chourico",
@@ -1724,7 +1817,10 @@ window.RECEITAS = [
     {t:"Provar", x:"Só agora prova e acerta o sal, se for preciso."},
     {t:"Servir", x:"Logo, com {7} e {8}."}
   ],
-  notas: ["Mais suave: só 40 g de chouriço.", "Batata palha mesmo no fim, para não amolecer."]
+  notas: [
+    "Mais suave: só 40 g de chouriço.",
+    "Batata palha mesmo no fim, para não amolecer."
+  ]
 },
 {
   id: "caipirinha",
@@ -1747,7 +1843,9 @@ window.RECEITAS = [
     {t:"Cachaça e gelo", x:"Junta {2} e {3}."},
     {t:"Servir", x:"Mexe até o copo ficar gelado por fora. Com palhinha."}
   ],
-  notas: ["Caipiroska com vodka, saquerinha com saké. Lima muito ácida? Acerta o açúcar, sem exagerar."]
+  notas: [
+    "Caipiroska com vodka, saquerinha com saké. Lima muito ácida? Acerta o açúcar, sem exagerar."
+  ]
 },
 {
   id: "licor-de-tangerina",

@@ -180,6 +180,18 @@ button.tile{cursor:pointer;border-color:color-mix(in srgb,var(--ink) 25%,var(--l
 .inst .x{border:0;background:none;color:#fff;opacity:.8;min-width:40px;min-height:40px;font-size:18px}
 #instalar ol{line-height:1.6}
 .btn.apaga{border-color:#c3302b;color:#c3302b}.btn.apaga.certo{background:#c3302b;color:#fff}
+/* editor de receitas (modo dono) */
+.ed input,.ed select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+.ed-lista{display:grid;gap:10px}
+.ed-row{display:grid;gap:8px;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--paper)}
+.ed-n{font:700 28px/1 Caveat,cursive;color:var(--c);padding-top:8px}
+.ed-ing .ed-n,.ed-pas .ed-n{grid-row:span 4}
+.ed-ing .nm,.ed-pas .tt,.ed-pas textarea,.ed-pas .ts,.ed-ac{grid-column:2/4}
+.ed-pas textarea{min-height:90px}
+.ed-ac{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.ed-ac .btn{min-width:44px;padding:6px 10px}
+.ed .ajuda{color:var(--soft);font-size:14px;margin:-4px 0 0}
+.ed h3{margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -205,7 +217,7 @@ button.tile{cursor:pointer;border-color:color-mix(in srgb,var(--ink) 25%,var(--l
 </dialog>
 <dialog id="dono">
   <h2>Modo dono</h2>
-  <p id="donoEstado">Com o modo dono ligado, cada receita ganha os botões «Já fiz» e «Favorita», e as alterações ficam gravadas no GitHub para toda a gente ver.</p>
+  <p id="donoEstado">Com o modo dono ligado, cada receita ganha os botões «Já fiz», «Favorita» e «Editar», e podes criar receitas novas. As alterações ficam gravadas no GitHub para toda a gente ver.</p>
   <div id="donoForm">
     <p>Para ligar, cria uma chave no GitHub (uma vez só):</p>
     <ol>
@@ -248,6 +260,7 @@ button.tile{cursor:pointer;border-color:color-mix(in srgb,var(--ink) 25%,var(--l
   <div class="row"><button class="btn" data-fecha>Percebi</button></div>
 </dialog>
 <script src="receitas.js"></script>
+<script src="serializa.js"></script>
 <script>
 {
 const R = window.RECEITAS || [];
@@ -339,7 +352,7 @@ function lista(){
         <p>${esc(r.resumo)}</p>
         <span class="meta">${r.doses} ${r.doses===1?"pessoa":"pessoas"} · ${esc(r.tempo||"")}</span>
       </button>`).join("")}</div>` : `<p class="empty">Nada encontrado. Experimenta outra palavra ou o separador Todas.</p>`) +
-    `<p class="foot"><button class="link" id="partilharCaderno">Partilhar o caderno</button><a class="link" href="#enviar">Enviar uma receita</a>${instalada()?"":'<button class="link" data-instalar>Pôr no ecrã inicial</button>'}${admin?'<a class="link" href="#admin">Painel</a>':""}${token?"Modo dono ligado.":""}<button class="link" id="donoBtn">${token?"Gerir modo dono":"Modo dono"}</button></p>`;
+    `<p class="foot"><button class="link" id="partilharCaderno">Partilhar o caderno</button><a class="link" href="#enviar">Enviar uma receita</a>${instalada()?"":'<button class="link" data-instalar>Pôr no ecrã inicial</button>'}${admin?'<a class="link" href="#admin">Painel</a>':""}${token?'<a class="link" href="#nova">Nova receita</a>Modo dono ligado.':""}<button class="link" id="donoBtn">${token?"Gerir modo dono":"Modo dono"}</button></p>`;
 }
 
 const relogio = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>';
@@ -367,7 +380,7 @@ function desenhaReceita(){
     <button class="back" data-back>← Voltar ao caderno</button>
     <div class="head"><div><span class="k">${esc(r.cozinha)} · ${esc(r.tipo)}</span>
       <h1>${favs.has(r.id)?'<span class="fav" aria-label="Favorita">★</span>':""}${esc(r.titulo)}${jaFiz.has(r.id)?'<span class="stamp">Já fiz</span>':""}</h1></div>
-      <div class="tools">${sb?`<button class="btn amo" data-amo aria-pressed="${meusFavs.has(r.id)}">♥ ${meusFavs.has(r.id)?"Guardada":"Guardar"}</button>`:""}${token?`<button class="btn own" data-feita aria-pressed="${jaFiz.has(r.id)}">✓ Já fiz</button><button class="btn own" data-fav aria-pressed="${favs.has(r.id)}">★ Favorita</button>`:""}<button class="btn" id="partilhar">Partilhar</button><button class="btn" id="cook" aria-pressed="${document.body.classList.contains("cook")}">Modo cozinha</button></div></div>
+      <div class="tools">${sb?`<button class="btn amo" data-amo aria-pressed="${meusFavs.has(r.id)}">♥ ${meusFavs.has(r.id)?"Guardada":"Guardar"}</button>`:""}${token?`<button class="btn own" data-feita aria-pressed="${jaFiz.has(r.id)}">✓ Já fiz</button><button class="btn own" data-fav aria-pressed="${favs.has(r.id)}">★ Favorita</button><button class="btn own" data-editar>✎ Editar</button>`:""}<button class="btn" id="partilhar">Partilhar</button><button class="btn" id="cook" aria-pressed="${document.body.classList.contains("cook")}">Modo cozinha</button></div></div>
     <p class="lead">${esc(r.resumo)}</p>
     <div class="facts"><span>Tempo <b>${esc(r.tempo||"")}</b></span><span>Receita base <b>${r.doses} ${r.doses===1?"pessoa":"pessoas"}</b></span></div>
     <div class="cols">
@@ -430,12 +443,14 @@ const PAGINAS = ["conta","enviar","admin"];
 function rota(){
   const id = location.hash.slice(1);
   if (/(^|&)error_code=/.test(id)){ history.replaceState(null, "", location.pathname+location.search); aviso(/expired/.test(id) ? "O link de entrada expirou. Pede outro." : "Não deu para entrar com esse link. Pede outro.", true); }
+  if (id === "nova" || id.startsWith("editar:")){ pagAtual=null; abreEditor(id==="nova" ? null : decodeURIComponent(id.slice(7))); return; }
+  ed = null;
   if (PAGINAS.includes(id)){ atual=null; pagAtual=id; $("#tabs").style.display="none"; pagina(); window.scrollTo(0,0); return; }
   pagAtual = null;
   const r = R.find(x => x.id === id);
   if (r) receita(r); else { atual=null; $("#tabs").style.display=""; tabs(); lista(); }
 }
-function redesenha(){ if (pagAtual) pagina(); else if (atual) desenhaReceita(); else { tabs(); lista(); } }
+function redesenha(){ if (ed) return; if (pagAtual) pagina(); else if (atual) desenhaReceita(); else { tabs(); lista(); } }
 window.addEventListener("hashchange", rota);
 
 document.addEventListener("click", e => {
@@ -463,7 +478,7 @@ document.addEventListener("click", e => {
   else if (el.id==="donoOk"){ ligaDono(); }
 });
 document.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.ing; if(k!=null){ e.target.checked?riscados.add(+k):riscados.delete(+k); } });
-$("#q").addEventListener("input", e => { pesquisa = e.target.value.trim(); if(atual||pagAtual){ location.hash=""; } else lista(); });
+$("#q").addEventListener("input", e => { pesquisa = e.target.value.trim(); if(atual||pagAtual||ed){ location.hash=""; } else lista(); });
 
 const urlBase = () => location.href.split("#")[0].replace(/index\.html$/,"");
 function textoReceita(){
@@ -825,6 +840,235 @@ document.addEventListener("keydown", e => {
   else if (e.target.id === "enCodigo"){ e.preventDefault(); confirmarCodigo(); }
 });
 
+/* editar receitas (modo dono): grava receitas.js no GitHub com a mesma chave */
+const UNIDADES = [["g","g"],["ml","ml"],["l","l"],["un","unidades"],["cs","colher de sopa"],["cc","colher de chá"],["ccafe","colher de café"],["chavena","chávena"],["pitada","pitada"],["dente","dente"],["folha","folha"],["raminho","raminho"],["vagem","vagem"],["pau","pau"],["","sem unidade"]];
+const PEND_MS = 10*60*1000;
+/* enquanto o GitHub Pages não publica, o telemóvel mostra já a versão gravada */
+function aplicaPendentes(){
+  const p = store.get("pendentes", {}), agora = Date.now(); let mudou = false;
+  for (const id in p){
+    if (agora - p[id].t > PEND_MS){ delete p[id]; mudou = true; continue; }
+    const k = R.findIndex(x => x.id === id);
+    if (p[id].r){ if (k >= 0) R[k] = p[id].r; else R.push(p[id].r); }
+    else if (k >= 0) R.splice(k, 1);
+  }
+  if (mudou) store.set("pendentes", p);
+}
+function marcaPendente(id, r){ const p = store.get("pendentes", {}); p[id] = {r, t:Date.now()}; store.set("pendentes", p); }
+
+const tempoTxt = s => { if (!s) return ""; const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return [h&&h+" h", m&&m+" min", x&&x+" s"].filter(Boolean).join(" "); };
+function tempoSeg(t){
+  t = String(t||"").trim().toLowerCase().replace(/,/g, ".");
+  if (!t) return 0;
+  if (/^\d+(\.\d+)?$/.test(t)) return Math.round(parseFloat(t)*60);
+  let s = 0; const resto = t.replace(/(\d+(?:\.\d+)?)\s*(h|min|m|s)[a-zç]*/g, (a, n, u) => { s += parseFloat(n) * (u==="h" ? 3600 : u==="s" ? 1 : 60); return ""; });
+  return resto.trim() ? NaN : Math.round(s);
+}
+const linhas = t => String(t||"").split("\n").map(x => x.trim()).filter(Boolean);
+function novoId(titulo){
+  let b = titulo.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "receita";
+  if (PAGINAS.includes(b) || b === "nova") b += "-receita";
+  let id = b, n = 2; while (R.some(x => x.id === id)) id = b + "-" + (n++);
+  return id;
+}
+
+/* nos passos, as referências {n} ficam presas ao ingrediente (chave), para sobreviverem a mudanças de ordem */
+let ed = null, edSeq = 0, aGravar = false;
+const paraChaves = t => String(t).replace(/\{(\d+)\}/g, (m, n) => { const i = ed.ings[+n - 1]; return i ? "{@" + i.key + "}" : "{!" + n + "}"; });
+const paraNumeros = t => String(t).replace(/\{@(k\d+)\}/g, (m, k) => { const i = ed.ings.findIndex(z => z.key === k); return i < 0 ? "{?}" : "{" + (i + 1) + "}"; }).replace(/\{!(\d+)\}/g, "{$1}");
+
+function abreEditor(id){
+  const r = id ? R.find(x => x.id === id) : null;
+  if (!token){ aviso("Liga o Modo dono para editar receitas.", true); location.hash = r ? r.id : ""; return; }
+  if (id && !r){ location.hash = ""; return; }
+  if (ed && ed.id === (r ? r.id : null)){ desenhaEditor(); return; }
+  const base = r ? JSON.parse(JSON.stringify(r)) : {titulo:"", cozinha:"", tipo:"", resumo:"", doses:4, tempo:"", origem:"", vinho:"", ingredientes:[{q:null, u:"g", n:""}], passos:[{t:"", x:""}], porque:[], notas:[]};
+  const keys = base.ingredientes.map(() => "k" + (edSeq++));
+  ed = { id: r ? r.id : null, r: base,
+    ings: base.ingredientes.map((i, k) => ({key:keys[k], q:i.q, u:i.u == null ? "g" : i.u, n:i.n||"", np:i.np||"", grupo:i.grupo||""})),
+    passos: base.passos.map(p => ({t:p.t||"", x:String(p.x||"").replace(/\{(\d+)\}/g, (m, n) => keys[+n] ? "{@" + keys[+n] + "}" : m), s:p.s||0})) };
+  base.porque = base.porque || []; base.notas = base.notas || [];
+  atual = null; $("#tabs").style.display = "none";
+  desenhaEditor(); window.scrollTo(0, 0);
+}
+
+function desenhaEditor(){
+  const r = ed.r;
+  const coz = [...new Set(R.map(x => x.cozinha).concat(Object.keys(CORES)))].sort().map(c => `<option value="${esc(c)}">`).join("");
+  const tipos = [...new Set(R.map(x => x.tipo))].sort().map(c => `<option value="${esc(c)}">`).join("");
+  const opU = u => UNIDADES.map(([k, n]) => `<option value="${k}" ${k===u?"selected":""}>${n}</option>`).join("");
+  const mover = (tipo, k, n) => `<div class="ed-ac"><button class="btn sm" data-em="${tipo}:${k}:-1" ${k===0?"disabled":""} aria-label="Subir">↑</button><button class="btn sm" data-em="${tipo}:${k}:1" ${k===n-1?"disabled":""} aria-label="Descer">↓</button><button class="btn sm apaga" data-ex="${tipo}:${k}" aria-label="Apagar">✕</button></div>`;
+  const ingH = ed.ings.map((i, k) => `<div class="ed-row ed-ing"><span class="ed-n">${k+1}</span>
+      <input data-ei="${k}" data-c="q" value="${esc(i.q==null?"":i.q)}" inputmode="decimal" placeholder="q.b." aria-label="Quantidade do ingrediente ${k+1}">
+      <select data-ei="${k}" data-c="u" aria-label="Unidade do ingrediente ${k+1}">${opU(i.u)}</select>
+      <input class="nm" data-ei="${k}" data-c="n" value="${esc(i.n)}" placeholder="Ingrediente" aria-label="Ingrediente ${k+1}">
+      <input data-ei="${k}" data-c="np" value="${esc(i.np)}" placeholder="Plural" aria-label="Plural do ingrediente ${k+1}">
+      <input data-ei="${k}" data-c="grupo" value="${esc(i.grupo)}" placeholder="Grupo" aria-label="Grupo do ingrediente ${k+1}">
+      ${mover("i", k, ed.ings.length)}</div>`).join("");
+  const pasH = ed.passos.map((p, k) => `<div class="ed-row ed-pas"><span class="ed-n">${k+1}</span>
+      <input class="tt" data-ep="${k}" data-c="t" value="${esc(p.t)}" placeholder="Título do passo" aria-label="Título do passo ${k+1}">
+      <textarea data-ep="${k}" data-c="x" placeholder="O que fazer" aria-label="Texto do passo ${k+1}">${esc(paraNumeros(p.x))}</textarea>
+      <input class="ts" data-ep="${k}" data-c="s" value="${esc(p.sTxt!=null ? p.sTxt : tempoTxt(p.s))}" placeholder="Temporizador (opcional)" aria-label="Temporizador do passo ${k+1}, por exemplo 30 min">
+      ${mover("p", k, ed.passos.length)}</div>`).join("");
+  $("#app").innerHTML = `<article class="page ed" style="--c:${corDe(r.cozinha)}">
+    <button class="back" data-edsai>← Voltar sem guardar</button>
+    <div class="head"><h1>${ed.id ? "Editar receita" : "Nova receita"}</h1></div>
+    <div class="form">
+      <div class="campo"><label for="eTitulo">Nome</label><input id="eTitulo" maxlength="120" value="${esc(r.titulo)}"></div>
+      <div class="duplo">
+        <div class="campo"><label for="eCozinha">Cozinha</label><input id="eCozinha" list="edCoz" maxlength="40" value="${esc(r.cozinha)}"><datalist id="edCoz">${coz}</datalist></div>
+        <div class="campo"><label for="eTipo">Tipo</label><input id="eTipo" list="edTipos" maxlength="40" value="${esc(r.tipo)}" placeholder="Bolo, Prato principal…"><datalist id="edTipos">${tipos}</datalist></div>
+        <div class="campo"><label for="eDoses">Pessoas</label><input id="eDoses" type="number" min="1" max="100" inputmode="numeric" value="${esc(r.doses)}"></div>
+        <div class="campo"><label for="eTempo">Tempo</label><input id="eTempo" maxlength="60" value="${esc(r.tempo||"")}" placeholder="1 h 15 min"></div>
+      </div>
+      <div class="campo"><label for="eResumo">Resumo</label><textarea id="eResumo" maxlength="400" style="min-height:70px">${esc(r.resumo||"")}</textarea></div>
+      <h3>Ingredientes</h3>
+      <p class="ajuda">Sem quantidade fica «q.b.». O número à esquerda é o que usas nos passos.</p>
+      <div class="ed-lista">${ingH}</div>
+      <div class="row" style="margin-top:0"><button class="btn sm" data-eadd="i">+ Ingrediente</button></div>
+      <h3>Preparação</h3>
+      <p class="ajuda">Escreve {2} para mostrar o ingrediente 2 com a quantidade certa para as pessoas escolhidas. No temporizador, escreve por exemplo 30 min ou 1 h 15 min.</p>
+      <div class="ed-lista">${pasH}</div>
+      <div class="row" style="margin-top:0"><button class="btn sm" data-eadd="p">+ Passo</button></div>
+      <div class="campo"><label for="ePorque">Porquê</label><textarea id="ePorque" placeholder="Uma ideia por linha">${esc(r.porque.join("\n"))}</textarea></div>
+      <div class="campo"><label for="eNotas">Notas</label><textarea id="eNotas" placeholder="Uma nota por linha">${esc(r.notas.join("\n"))}</textarea></div>
+      <div class="campo"><label for="eVinho">Vinho (opcional)</label><input id="eVinho" maxlength="300" value="${esc(r.vinho||"")}"></div>
+      <div class="campo"><label for="eOrigem">Origem</label><input id="eOrigem" maxlength="300" value="${esc(r.origem||"")}"></div>
+      <p class="msg" id="eMsg" role="alert"></p>
+      <div class="row"><button class="btn" data-eguarda>Guardar</button><button class="btn" data-edsai>Cancelar</button>${ed.id ? `<button class="btn apaga" data-eapaga>Apagar receita</button>` : ""}</div>
+    </div></article>`;
+}
+
+function lerEditor(){
+  if (!$("#eTitulo")) return;
+  const v = s => $(s) ? $(s).value : "";
+  Object.assign(ed.r, {titulo:v("#eTitulo").trim(), cozinha:v("#eCozinha").trim(), tipo:v("#eTipo").trim(), resumo:v("#eResumo").trim(), doses:parseInt(v("#eDoses"))||0, tempo:v("#eTempo").trim(), origem:v("#eOrigem").trim(), vinho:v("#eVinho").trim(), porque:linhas(v("#ePorque")), notas:linhas(v("#eNotas"))});
+  document.querySelectorAll("[data-ei]").forEach(el => { const i = ed.ings[+el.dataset.ei]; if (i) i[el.dataset.c] = el.value; });
+  document.querySelectorAll("[data-ep]").forEach(el => { const p = ed.passos[+el.dataset.ep]; if (!p) return; const c = el.dataset.c; if (c==="x") p.x = paraChaves(el.value); else if (c==="s") p.sTxt = el.value; else p[c] = el.value; });
+}
+
+function montaReceita(){
+  const r = ed.r, erros = [];
+  if (r.titulo.length < 2) erros.push("Falta o nome.");
+  if (!r.cozinha) erros.push("Falta a cozinha.");
+  if (!r.tipo) erros.push("Falta o tipo.");
+  if (!(r.doses >= 1)) erros.push("O número de pessoas tem de ser 1 ou mais.");
+  const ings = ed.ings.filter(i => String(i.n).trim()), pos = {};
+  ings.forEach((i, k) => pos[i.key] = k);
+  const ingredientes = ings.map(i => {
+    const t = String(i.q==null ? "" : i.q).trim().replace(",", ".");
+    let q = null;
+    if (t){ q = Number(t); if (!isFinite(q) || q <= 0){ erros.push(`Não percebi a quantidade de «${i.n.trim()}».`); q = null; } }
+    const o = {q, u:i.u, n:i.n.trim()};
+    if (String(i.np).trim()) o.np = i.np.trim();
+    if (String(i.grupo).trim()) o.grupo = i.grupo.trim();
+    return o;
+  });
+  if (!ingredientes.length) erros.push("Falta pelo menos um ingrediente.");
+  const passos = [];
+  ed.passos.forEach((p, k) => {
+    const t = String(p.t).trim(), x0 = String(p.x).trim();
+    if (!t && !x0) return;
+    let s = p.sTxt != null ? tempoSeg(p.sTxt) : (p.s || 0);
+    if (isNaN(s)){ erros.push(`Não percebi o temporizador do passo ${k+1}. Escreve, por exemplo, 30 min ou 1 h 15 min.`); s = 0; }
+    if (!t) erros.push(`Falta o título do passo ${k+1}.`);
+    if (/\{\?\}/.test(x0)) erros.push(`O passo ${k+1} fala de um ingrediente que apagaste. Tira o {?} do texto.`);
+    const x = x0.replace(/\{@(k\d+)\}/g, (m, key) => { if (key in pos) return "{" + pos[key] + "}"; erros.push(`O passo ${k+1} fala de um ingrediente sem nome.`); return ""; })
+                .replace(/\{!(\d+)\}/g, (m, n) => { erros.push(`O passo ${k+1} fala do ingrediente ${n}, que não existe.`); return m; });
+    const o = {t, x}; if (s > 0) o.s = s; passos.push(o);
+  });
+  if (!passos.length) erros.push("Falta pelo menos um passo.");
+  const out = {id: ed.id || novoId(r.titulo), titulo:r.titulo, cozinha:r.cozinha, tipo:r.tipo, resumo:r.resumo, doses:r.doses, tempo:r.tempo, origem:r.origem};
+  if (r.vinho) out.vinho = r.vinho;
+  out.ingredientes = ingredientes; out.passos = passos;
+  if (r.porque.length) out.porque = r.porque;
+  if (r.notas.length) out.notas = r.notas;
+  return {r:out, erros:[...new Set(erros)]};
+}
+
+/* lê o receitas.js mais recente, aplica a mudança e grava; se alguém gravou entretanto, repete */
+async function gravaReceitas(mudar, msg){
+  for (let t = 0; t < 3; t++){
+    const g = await api("/contents/receitas.js?ref=main");
+    if (!g.ok) throw new Error(g.status===401 ? "a chave é inválida ou expirou" : "não consegui ler as receitas (erro " + g.status + ")");
+    const j = await g.json();
+    let txt = j.content ? b64d(j.content) : null;
+    if (txt == null){ const b = await api("/git/blobs/" + j.sha); txt = b64d((await b.json()).content); }
+    const w = {}; new Function("window", txt)(w);
+    mudar(w.RECEITAS);
+    const novo = window.serializaReceitas(txt.slice(0, txt.indexOf("window.RECEITAS")), w.RECEITAS);
+    const p = await api("/contents/receitas.js", {method:"PUT", body:JSON.stringify({message:msg, content:b64e(novo), sha:j.sha, branch:"main"})});
+    if (p.ok) return;
+    if (p.status !== 409 && p.status !== 422) throw new Error(p.status===401 ? "a chave é inválida ou expirou" : p.status===403||p.status===404 ? "a chave não tem permissão de escrita neste repositório" : "erro " + p.status);
+  }
+  throw new Error("o ficheiro mudou entretanto. Tenta outra vez.");
+}
+
+async function guardaEdicao(){
+  if (aGravar) return;
+  lerEditor();
+  const {r, erros} = montaReceita(), m = $("#eMsg");
+  if (erros.length){ m.innerHTML = erros.map(esc).join("<br>"); m.scrollIntoView({block:"center", behavior:"smooth"}); return; }
+  aGravar = true; m.textContent = "A guardar…";
+  document.querySelectorAll("[data-eguarda]").forEach(b => b.disabled = true);
+  const novo = !ed.id;
+  try{
+    await gravaReceitas(l => {
+      const k = l.findIndex(x => x.id === r.id);
+      if (novo && k >= 0) throw new Error("já existe uma receita com este nome");
+      if (k >= 0) l[k] = r; else l.push(r);
+    }, (novo ? "Nova receita: " : "Editar: ") + r.titulo);
+    const k = R.findIndex(x => x.id === r.id); if (k >= 0) R[k] = r; else R.push(r);
+    marcaPendente(r.id, r);
+    ed = null; aGravar = false;
+    aviso("Guardado. O site atualiza em 1 a 2 minutos.");
+    location.hash = r.id;
+  }catch(e){
+    aGravar = false; m.textContent = "Não ficou gravado: " + e.message;
+    document.querySelectorAll("[data-eguarda]").forEach(b => b.disabled = false);
+  }
+}
+
+async function apagaReceita(){
+  if (aGravar) return;
+  const id = ed.id, titulo = ed.r.titulo || id, m = $("#eMsg");
+  aGravar = true; m.textContent = "A apagar…";
+  try{
+    await gravaReceitas(l => { const k = l.findIndex(x => x.id === id); if (k >= 0) l.splice(k, 1); }, "Apagar: " + titulo);
+    const k = R.findIndex(x => x.id === id); if (k >= 0) R.splice(k, 1);
+    marcaPendente(id, null);
+    ed = null; aGravar = false;
+    if (jaFiz.has(id) || favs.has(id)){ jaFiz.delete(id); favs.delete(id); grava("Apagada: " + titulo); }
+    else aviso("Receita apagada.");
+    location.hash = "";
+  }catch(e){ aGravar = false; m.textContent = "Não foi apagada: " + e.message; }
+}
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("button"); if (!el) return;
+  if ("editar" in el.dataset && atual){ location.hash = "editar:" + encodeURIComponent(atual.id); return; }
+  if (!ed) return;
+  if (el.dataset.em){ lerEditor(); const [t, k, d] = el.dataset.em.split(":"), a = t==="i" ? ed.ings : ed.passos, i = +k, j = i + +d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; desenhaEditor(); }
+  else if (el.dataset.ex){ lerEditor(); const [t, k] = el.dataset.ex.split(":"); (t==="i" ? ed.ings : ed.passos).splice(+k, 1); desenhaEditor(); }
+  else if (el.dataset.eadd){
+    lerEditor();
+    if (el.dataset.eadd === "i"){ const ult = ed.ings[ed.ings.length-1]; ed.ings.push({key:"k"+(edSeq++), q:"", u:"g", n:"", np:"", grupo: ult ? ult.grupo : ""}); }
+    else ed.passos.push({t:"", x:"", s:0});
+    desenhaEditor();
+    const sel = el.dataset.eadd === "i" ? `[data-ei="${ed.ings.length-1}"][data-c="q"]` : `[data-ep="${ed.passos.length-1}"][data-c="t"]`;
+    const f = $(sel); if (f){ f.scrollIntoView({block:"center"}); f.focus(); }
+  }
+  else if ("edsai" in el.dataset){ const id = ed.id; ed = null; location.hash = id || ""; }
+  else if ("eguarda" in el.dataset){ guardaEdicao(); }
+  else if ("eapaga" in el.dataset){
+    if (!el.classList.contains("certo")){ el.classList.add("certo"); el.textContent = "Toca outra vez para apagar"; return; }
+    apagaReceita();
+  }
+});
+/* a cozinha escolhida muda a cor da página */
+document.addEventListener("input", e => { if (ed && e.target.id === "eCozinha"){ const p = document.querySelector(".page.ed"); if (p) p.style.setProperty("--c", corDe(e.target.value.trim())); } });
+
+aplicaPendentes();
 rota();
 carregaEstado().then(redesenha);
 iniciaContas();
