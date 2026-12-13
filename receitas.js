@@ -2145,7 +2145,7 @@ window.RECEITAS = [
   resumo: "Húmido, de óleo e com muita raspa, coberto de rodelas de laranja cozidas em calda e regado com essa calda.",
   doses: 10,
   tempo: "30 min + 45 min de forno + 1 h a arrefecer",
-  origem: "Do It Gastro (doitgastro.com/bolo-de-laranja). Forma, ordem da massa e acabamento são suposições do Claude.",
+  origem: "Do It Gastro (doitgastro.com/bolo-de-laranja).",
   ingredientes: [
     {q:240,u:"ml",n:"água",grupo:"Rodelas em calda"},
     {q:100,u:"g",n:"açúcar",grupo:"Rodelas em calda"},
