@@ -2064,7 +2064,7 @@ window.RECEITAS = [
   ],
   passos: [
     {t:"Rodelas em calda", x:"Leva ao lume {0} com {1} até o açúcar dissolver. Junta {2} e coze em lume brando até a casca ficar macia e translúcida.", s:1800},
-    {t:"Forno", x:"180 °C. Forma redonda de 24 cm, untada e forrada com papel vegetal."},
+    {t:"Pré-aquecer o forno", x:"Enquanto as rodelas cozem, liga o forno a 180 °C. Unta uma forma redonda de 24 cm e forra o fundo com papel vegetal."},
     {t:"Bater ovos", x:"Bate {3} com {4}, {5} e {6} até ficar claro e fofo.", s:300},
     {t:"Líquidos", x:"Em velocidade baixa, junta {7} em fio e depois {8}."},
     {t:"Secos", x:"Peneira {9} com {10} e {11} e envolve com a espátula só até não haver grumos."},
