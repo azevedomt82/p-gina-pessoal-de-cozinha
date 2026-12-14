@@ -1676,46 +1676,6 @@ window.RECEITAS = [
   ]
 },
 {
-  id: "bolo-de-cenoura-leve",
-  titulo: "Bolo de Cenoura Leve",
-  cozinha: "Americana",
-  tipo: "Bolo",
-  resumo: "Com cottage e farinha de aveia, cobertura de queijo creme e iogurte grego. Dá 9 quadrados.",
-  doses: 9,
-  tempo: "45 min + 1 h a arrefecer",
-  origem: "Madelaine Rascan, Studio Era",
-  ingredientes: [
-    {q:300,u:"g",n:"cottage magro",grupo:"Bolo"},
-    {q:2,u:"un",n:"ovos grandes",grupo:"Bolo"},
-    {q:150,u:"g",n:"claras (4 a 5)",grupo:"Bolo"},
-    {q:200,u:"g",n:"cenoura ralada fina",grupo:"Bolo"},
-    {q:100,u:"g",n:"farinha de aveia",grupo:"Bolo"},
-    {q:2,u:"cc",n:"fermento em pó",grupo:"Bolo"},
-    {q:2,u:"cc",n:"extrato de baunilha",grupo:"Bolo"},
-    {q:3,u:"cc",n:"canela em pó",grupo:"Bolo"},
-    {q:1,u:"ccafe",n:"gengibre em pó",grupo:"Bolo"},
-    {q:1,u:"pitada",n:"noz-moscada",grupo:"Bolo"},
-    {q:1,u:"pitada",n:"sal",grupo:"Bolo"},
-    {q:null,u:"",n:"adoçante a gosto",grupo:"Bolo"},
-    {q:150,u:"g",n:"queijo creme light",grupo:"Cobertura"},
-    {q:200,u:"g",n:"iogurte grego natural 0%",grupo:"Cobertura"},
-    {q:1,u:"cc",n:"extrato de baunilha",grupo:"Cobertura"},
-    {q:1,u:"pitada",n:"sal",grupo:"Cobertura"}
-  ],
-  passos: [
-    {t:"Forno", x:"175 °C. Unta levemente uma forma quadrada de 23 cm."},
-    {t:"Triturar", x:"Tritura {0}, {1}, {2}, {4}, {5}, {6}, {7}, {8}, {9}, {10} e adoçante até ficar homogéneo."},
-    {t:"Cenoura", x:"Envolve {3} à mão, sem triturar."},
-    {t:"Forno", x:"Espalha na forma. Começa a ver aos 25 min com um palito.", s:1800},
-    {t:"Arrefecer", x:"Por completo antes da cobertura.", s:3600},
-    {t:"Cobertura", x:"Mistura {12}, {13}, {14}, {15} e adoçante. Prova e acerta o doce."},
-    {t:"Cortar", x:"Cobre o bolo frio e corta em 9 quadrados."}
-  ],
-  notas: [
-    "Por quadrado: cerca de 160 kcal e 13 g de proteína."
-  ]
-},
-{
   id: "batatas-assadas-kenji",
   titulo: "Batatas Assadas no Forno (Kenji López-Alt)",
   cozinha: "Americana",
